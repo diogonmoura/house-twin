@@ -7,7 +7,7 @@
   "main": "server/worker.js",
   "compatibility_date": "2026-10-15",
   "assets": { "directory": "./web", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "single-page-application" },
-  "kv_namespaces": [{ "binding": "TWIN", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }],
+  "kv_namespaces": [{ "binding": "TWIN", "id": "5daf7d658c16466a8c4f9bc0669773c8" }],
   "vars": { "AI_MODEL": "google/gemini-2.5-flash" },
   "triggers": { "crons": ["7 * * * *"] }, // hourly check; the plant reminder goes out once a day
   "observability": { "enabled": false }
