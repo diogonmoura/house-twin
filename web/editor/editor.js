@@ -1,6 +1,6 @@
 // 2D plan editor: walls, rooms, doors and windows, floors, roof, plan underlay, item placement.
 // Works on a copy of the profile; nothing is stored until "Save".
-import { validate, uid, wallLength, OPENING_TYPES, ROOF_TYPES, DOOR_STYLES } from "../profile/profile.js";
+import { validate, uid, wallLength, OPENING_TYPES, ROOF_TYPES, DOOR_STYLES, FLOOR_FINISHES } from "../profile/profile.js";
 import { getLang } from "../i18n.js";
 import { cleanImage } from "../api.js";
 import { furnitureSize } from "../engine/furniture.js";
@@ -302,6 +302,7 @@ export function openEditor(ctx, opts = {}) {
       const r = f.rooms.find((x) => x.id === sel.id);
       h = `<div class="kicker">${L("Divisão", "Room")}</div><label class="f">${L("Nome", "Name")}</label><input id="pN" value="${esc(r.name)}" maxlength="40">
         <label class="f">${L("Tipo", "Type")}</label><select id="pY">${ROOM_TYPES.map((t) => `<option ${t === r.type ? "selected" : ""} value="${t}">${t}</option>`).join("")}</select>
+        <label class="f">${L("Pavimento", "Floor")}</label><select id="pFin"><option value="">${L("Cor do tipo de divisão", "Room type colour")}</option>${FLOOR_FINISHES.map((t) => `<option value="${t}" ${r.finish === t ? "selected" : ""}>${{ wood: L("Madeira", "Wood"), tile_dark: L("Cerâmica escura", "Dark tiles"), tile_light: L("Cerâmica clara", "Light tiles"), concrete: L("Betão / microcimento", "Concrete") }[t]}</option>`).join("")}</select>
         <div class="note">${area(r.polygon).toFixed(1)} m²</div><div class="row"><button class="btn small" id="pDel">${L("Apagar", "Delete")}</button></div>`;
     } else if (sel?.type === "opening") {
       const o = f.openings.find((x) => x.id === sel.id);
@@ -342,6 +343,7 @@ export function openEditor(ctx, opts = {}) {
       const r = f.rooms.find((x) => x.id === sel.id);
       on("#pN", "change", () => { r.name = el2.querySelector("#pN").value.trim() || r.name; commit(); draw(); });
       on("#pY", "change", () => { r.type = el2.querySelector("#pY").value; commit(); });
+      on("#pFin", "change", () => { const v = el2.querySelector("#pFin").value; if (v) r.finish = v; else delete r.finish; commit(); });
     }
     if (sel?.type === "opening") {
       const o = f.openings.find((x) => x.id === sel.id), w = f.walls.find((x) => x.id === o.wall);

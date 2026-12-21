@@ -61,3 +61,11 @@ test("door style: swing, sliding or pocket", () => {
   delete d.style; d.hinge = "end"; d.side = "-"; assert.deepEqual(validate(p).errors, []);
   d.hinge = "left"; d.side = "in"; assert.match(validate(p).errors.join(), /hinge.*side|side.*hinge/s);
 });
+
+test("room floor finish", () => {
+  const p = structuredClone(demo);
+  const r = p.floors[0].rooms[0];
+  r.finish = "wood"; assert.deepEqual(validate(p).errors, []);
+  r.finish = "tile_dark"; assert.deepEqual(validate(p).errors, []);
+  r.finish = "marble"; assert.match(validate(p).errors.join(), /finish/);
+});

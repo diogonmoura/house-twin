@@ -9,6 +9,39 @@ export const COLORS = {
   room: { living: 0xc9b48f, kitchen: 0xd8cfc0, bedroom: 0xb9a58a, bathroom: 0xbfd4da, hall: 0xcfc6b6, office: 0xbcae95, garage: 0x9aa0a6, stairs: 0xc2b8a6, outdoor: 0x8fae6d, other: 0xcabfae },
 };
 
+/* Floor finishes: base colour, and a pattern drawn once on a canvas and tiled in metres (room UVs are plan metres). */
+const FINISH = {
+  wood: { color: 0xb3875a, size: [1.2, 0.72], draw: (c, W, H) => { // 4 staggered rows of oak planks, 1.2 m x 0.18 m
+    const tones = ["#b98d5f", "#a97c4f", "#c29a6c", "#b08354", "#9f7448"];
+    for (let r = 0; r < 4; r++) for (let k = -1; k < 2; k++) {
+      const x0 = (k + (r % 2) * 0.5) * W, y0 = (r * H) / 4;
+      c.fillStyle = tones[(r * 3 + k + 5) % tones.length]; c.fillRect(x0, y0, W, H / 4);
+      c.strokeStyle = "rgba(60,35,15,.55)"; c.lineWidth = 2; c.strokeRect(x0, y0, W, H / 4);
+      c.strokeStyle = "rgba(255,240,215,.08)"; c.lineWidth = 1;
+      for (let g = 1; g < 6; g++) { c.beginPath(); c.moveTo(x0, y0 + (g * H) / 24); c.lineTo(x0 + W, y0 + (g * H) / 24 + 3); c.stroke(); }
+    }
+  } },
+  tile_dark: { color: 0x3b3a3a, size: [0.9, 0.9], draw: (c, W, H) => { c.fillStyle = "#3d3c3b"; c.fillRect(0, 0, W, H); c.strokeStyle = "#232222"; c.lineWidth = 3; c.strokeRect(0, 0, W, H); } },
+  tile_light: { color: 0xd8d4cc, size: [0.6, 0.6], draw: (c, W, H) => { c.fillStyle = "#dcd8d0"; c.fillRect(0, 0, W, H); c.strokeStyle = "#a9a49b"; c.lineWidth = 3; c.strokeRect(0, 0, W, H); } },
+  concrete: { color: 0x9d9b97 },
+};
+const finishCache = new Map();
+/** Material for a floor finish, or null to use the room type's colour. Without a DOM (tests) it is a plain colour. */
+export function finishMaterial(finish) {
+  const f = FINISH[finish]; if (!f) return null;
+  if (finishCache.has(finish)) return finishCache.get(finish);
+  const mat = new THREE.MeshStandardMaterial({ color: f.color, roughness: finish === "tile_dark" ? 0.45 : 0.8 });
+  if (f.draw && typeof document !== "undefined") {
+    const cv = document.createElement("canvas"); cv.width = 256; cv.height = Math.round((256 * f.size[1]) / f.size[0]);
+    f.draw(cv.getContext("2d"), cv.width, cv.height);
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / f.size[0], 1 / f.size[1]);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    mat.map = t; mat.color.set(0xffffff);
+  }
+  mat.userData.finish = finish;
+  finishCache.set(finish, mat); return mat;
+}
+
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 export function bbox(points) {
@@ -309,7 +342,7 @@ export function buildHouse(profile, opts = {}) {
       allPts.push(...outline);
     }
     for (const r of f.rooms) {
-      const mat = (M.rooms[r.type] || M.rooms.other).clone();
+      const mat = (finishMaterial(r.finish) || M.rooms[r.type] || M.rooms.other).clone();
       const m = flatShape(r.polygon, e + 0.012, mat);
       m.receiveShadow = true;
       m.userData = { kind: "room", roomId: r.id, floorId: f.id };

@@ -15,6 +15,8 @@ export const DOOR_STYLES = ["swing", "sliding", "pocket"];
  *   hinge: "start" (default, the jamb nearer the wall's a end) or "end". A sliding or pocket leaf parks towards that end.
  *   side:  "+" (default) or "-": the face of the wall it swings towards, or a sliding leaf runs on.
  *          "+" is the left of the wall as you walk from a to b in the plan. */
+/** Floor finish of a room. Without one, the floor takes the colour of its room type. */
+export const FLOOR_FINISHES = ["wood", "tile_dark", "tile_light", "concrete"];
 export const ROOF_TYPES = ["gable", "hip", "shed", "flat"];
 export const MODULE_IDS = ["plants", "wifi", "homeassistant", "solar", "cameras", "furniture"];
 export const SITE_FEATURES = ["sunken", "paving", "ramp", "wall", "gate"];
@@ -115,6 +117,7 @@ export function validate(profile) {
       if (!isStr(r.id)) err(`${rp}.id`, "required");
       if (!isStr(r.name)) err(`${rp}.name`, "required");
       if (!Array.isArray(r.polygon) || r.polygon.length < 3 || !r.polygon.every(isPt)) err(`${rp}.polygon`, "≥ 3 points [x,y]");
+      if (r.finish !== undefined && !FLOOR_FINISHES.includes(r.finish)) err(`${rp}.finish`, FLOOR_FINISHES.join(" | "));
     });
     (f.openings || []).forEach((o, j) => {
       const op = `${fp}.openings[${j}]`;
