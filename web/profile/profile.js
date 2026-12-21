@@ -9,6 +9,12 @@ export const SCHEMA_ID = "house-twin/profile";
 export const SCHEMA_VERSION = 1;
 
 export const OPENING_TYPES = ["door", "window", "garage", "opening"];
+/** How a door opens: hinged (default), sliding along the face of the wall, or into a pocket inside the wall. */
+export const DOOR_STYLES = ["swing", "sliding", "pocket"];
+/* A door may also say where it hinges and which way it opens:
+ *   hinge: "start" (default, the jamb nearer the wall's a end) or "end". A sliding or pocket leaf parks towards that end.
+ *   side:  "+" (default) or "-": the face of the wall it swings towards, or a sliding leaf runs on.
+ *          "+" is the left of the wall as you walk from a to b in the plan. */
 export const ROOF_TYPES = ["gable", "hip", "shed", "flat"];
 export const MODULE_IDS = ["plants", "wifi", "homeassistant", "solar", "cameras", "furniture"];
 export const SITE_FEATURES = ["sunken", "paving", "ramp", "wall", "gate"];
@@ -118,6 +124,9 @@ export function validate(profile) {
       if (!(isNum(o.width) && o.width > 0.2 && o.width < 12)) err(`${op}.width`, "0.2..12 m");
       if (!(isNum(o.height) && o.height > 0.2 && o.height < 8)) err(`${op}.height`, "0.2..8 m");
       if (o.sill !== undefined && !(isNum(o.sill) && o.sill >= 0)) err(`${op}.sill`, "≥ 0");
+      if (o.style !== undefined && !DOOR_STYLES.includes(o.style)) err(`${op}.style`, DOOR_STYLES.join(" | "));
+      if (o.hinge !== undefined && o.hinge !== "start" && o.hinge !== "end") err(`${op}.hinge`, "start | end");
+      if (o.side !== undefined && o.side !== "+" && o.side !== "-") err(`${op}.side`, "+ | -");
       const w = (f.walls || []).find((x) => x.id === o.wall);
       if (w && isPt(w.a) && isPt(w.b) && isNum(o.offset) && isNum(o.width)) {
         const len = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]);

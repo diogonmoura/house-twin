@@ -338,7 +338,8 @@ export function buildHouse(profile, opts = {}) {
             fr(o.offset, o.offset + 0.04, sill, sill + o.height);
             fr(o.offset + o.width - 0.04, o.offset + o.width, sill, sill + o.height);
           } else if (o.type === "door") {
-            structure.add(leafAjar(w, o, e, M.door, half ? Math.min(o.height, disp.cut) : o.height));
+            const lh = half ? Math.min(o.height, disp.cut) : o.height;
+            structure.add(o.style === "sliding" || o.style === "pocket" ? leafSliding(w, o, e, M.door, lh, t) : leafAjar(w, o, e, M.door, lh));
           } else if (o.type === "garage") {
             addWallBox(structure, w, { s0: o.offset + 0.02, s1: o.offset + o.width - 0.02, y0: 0, y1: o.height }, e, 0.06, 0, 0, M.garage, { kind: "garage", openingId: o.id }, occluders);
           }
@@ -428,18 +429,34 @@ export function buildHouse(profile, opts = {}) {
   return { root, floors, roofs, pv, arrays, occluders, roofFaces: roofFaceList, bounds: { ...b, top }, display: disp };
 }
 
-function leafAjar(w, o, e, mat, height = o.height) {
-  const f = wallFrame(w);
-  const hingeX = w.a[0] + f.ux * o.offset, hingeZ = w.a[1] + f.uy * o.offset;
+export function leafAjar(w, o, e, mat, height = o.height) {
+  const f = wallFrame(w), atEnd = o.hinge === "end", s = o.side === "-" ? -1 : 1;
+  const h = atEnd ? o.offset + o.width : o.offset;
   const g = new THREE.Group();
-  g.position.set(hingeX, e, hingeZ);
-  g.rotation.y = -f.angle - 0.9; // 0.9 rad ajar
+  g.position.set(w.a[0] + f.ux * h, e, w.a[1] + f.uy * h);
+  // leaf points from the hinge across the opening, then turns 0.9 rad towards the side it opens to
+  g.rotation.y = -(f.angle + (atEnd ? Math.PI : 0) + 0.9 * s * (atEnd ? -1 : 1));
   const leaf = new THREE.Mesh(new THREE.BoxGeometry(o.width - 0.04, height - 0.02, 0.045), mat);
   leaf.position.set((o.width - 0.04) / 2 + 0.02, (height - 0.02) / 2, 0);
   leaf.castShadow = true;
   leaf.userData = { kind: "door", openingId: o.id };
   g.add(leaf);
   return g;
+}
+
+/** Sliding or pocket door, drawn 60% open: a sliding leaf runs along one face of the wall, a pocket leaf disappears into it. */
+export function leafSliding(w, o, e, mat, height = o.height, t = w.thickness ?? 0.2) {
+  const f = wallFrame(w), open = 0.6 * o.width;
+  const toEnd = o.hinge ? o.hinge === "end" : o.offset + o.width + open <= f.L || o.offset < open; // the hinge end, else whichever end has room
+  const s0 = o.offset + (toEnd ? open : -open), s1 = s0 + o.width;
+  const leaf = boxAlong(w, s0, s1, e, e + height - 0.02, 0.04, 0, 0, mat);
+  if (o.style === "sliding") { // on the face of the wall, side picked by o.side (default +normal)
+    const n = (o.side === "-" ? -1 : 1) * (t / 2 + 0.03);
+    leaf.position.x += -f.uy * n; leaf.position.z += f.ux * n;
+  }
+  leaf.castShadow = true;
+  leaf.userData = { kind: "door", openingId: o.id, style: o.style };
+  return leaf;
 }
 
 /** Ground: aerial texture if present, else a soft grass plane. */
