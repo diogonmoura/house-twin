@@ -337,6 +337,8 @@ export function buildHouse(profile, opts = {}) {
             fr(o.offset, o.offset + o.width, sill + o.height - 0.04, sill + o.height);
             fr(o.offset, o.offset + 0.04, sill, sill + o.height);
             fr(o.offset + o.width - 0.04, o.offset + o.width, sill, sill + o.height);
+          } else if (o.type === "sliding") {
+            for (const m of slidingPanels(w, o, e, t, M)) structure.add(m);
           } else if (o.type === "door") {
             structure.add(leafAjar(w, o, e, M.door, half ? Math.min(o.height, disp.cut) : o.height));
           } else if (o.type === "garage") {
@@ -426,6 +428,22 @@ export function buildHouse(profile, opts = {}) {
   const b = allPts.length ? bbox(allPts) : { x0: -5, y0: -5, x1: 5, y1: 5, w: 10, h: 10, cx: 0, cy: 0 };
   const top = Math.max(...profile.floors.map((f) => f.elevation + f.height)) + 3;
   return { root, floors, roofs, pv, arrays, occluders, roofFaces: roofFaceList, bounds: { ...b, top }, display: disp };
+}
+
+/** Sliding door: two glazed panels on parallel tracks, one overlapping the other (shown half open). */
+function slidingPanels(w, o, e, t, M) {
+  const f = wallFrame(w), nx = -f.uy, nz = f.ux, sill = o.sill || 0, W = o.width, H = o.height, bar = 0.05, th = 0.035;
+  const out = [];
+  const add = (m, kind, side) => { m.position.x += nx * side; m.position.z += nz * side; m.userData = { kind, openingId: o.id }; out.push(m); };
+  const panel = (s0, s1, side) => {
+    add(boxAlong(w, s0 + 0.01, s1 - 0.01, e + sill + bar, e + sill + H - bar, 0.012, 0, 0, M.glass), "glass", side);
+    const fr = (a, b, y0, y1) => add(boxAlong(w, a, b, e + sill + y0, e + sill + y1, th, 0, 0, M.frame), "frame", side);
+    fr(s0, s1, 0, bar); fr(s0, s1, H - bar, H); fr(s0, s0 + bar, 0, H); fr(s1 - bar, s1, 0, H);
+  };
+  const mid = o.offset + W / 2, lap = 0.05, off = Math.min(0.06, t * 0.3);
+  panel(o.offset, mid + lap, off);
+  panel(mid - lap, o.offset + W, -off);
+  return out;
 }
 
 function leafAjar(w, o, e, mat, height = o.height) {

@@ -8,7 +8,7 @@
 export const SCHEMA_ID = "house-twin/profile";
 export const SCHEMA_VERSION = 1;
 
-export const OPENING_TYPES = ["door", "window", "garage", "opening"];
+export const OPENING_TYPES = ["door", "sliding", "window", "garage", "opening"];
 export const ROOF_TYPES = ["gable", "hip", "shed", "flat"];
 export const MODULE_IDS = ["plants", "wifi", "homeassistant", "solar", "cameras", "furniture"];
 export const SITE_FEATURES = ["sunken", "paving", "ramp", "wall", "gate"];

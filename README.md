@@ -12,7 +12,7 @@ It runs on **your** infrastructure: free on Cloudflare Workers, or in Docker on 
 
 | | |
 |---|---|
-| **3D from 2D** | Walls, rooms, doors, windows, garage doors and roofs (gable, hip, shed, flat with a parapet) are generated from a small JSON profile. L-shaped houses get one roof per volume. You can also drop in your own `.glb` model per floor. Plans can be images or PDFs (rendered in your browser; give the printed scale, e.g. 1:100, and it is measured for you). |
+| **3D from 2D** | Walls, rooms, doors, sliding doors, windows, garage doors and roofs (gable, hip, shed, flat with a parapet) are generated from a small JSON profile. L-shaped houses get one roof per volume. You can also drop in your own `.glb` model per floor. Plans can be images or PDFs (rendered in your browser; give the printed scale, e.g. 1:100, and it is measured for you). |
 | **Sun** | Sun path for any day, sunrise and sunset, and a heat map of direct-sun hours per room and in the garden, with walls and roofs casting shadows. |
 | **Plants** 🪴 | Where each plant lives, when to water (adjusted for the season and the sun it gets), and whether its spot gets the light it needs. Watering log, photos, AI identification and check-ins with your own OpenRouter key, and a daily push reminder (Web Push, no third-party service). |
 | **Wi-Fi** 📶 | Access points and a predicted signal map through walls and floors. Import a survey (CSV or JSON) and it fits the path-loss exponent and wall loss to your measurements. On floors that use a 3D model, walls can be detected from the model. |

@@ -76,3 +76,20 @@ test("half-height walls: solid below the cut, glass above, and the sun still see
   full.root.traverse((o) => { if (o.userData?.ghost) fullGhosts++; });
   assert.equal(fullGhosts, 0);
 });
+
+test("sliding doors: valid opening type, cut out of the wall and built as two glazed panels", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { buildHouse } = await import("../web/engine/build3d.js");
+  const { validate, OPENING_TYPES } = await import("../web/profile/profile.js");
+  assert.ok(OPENING_TYPES.includes("sliding"));
+  const p = JSON.parse(readFileSync(new URL("../web/demo/profile.json", import.meta.url)));
+  const f = p.floors[0];
+  const o = f.openings.find((x) => x.type === "window") || f.openings[0];
+  o.type = "sliding";
+  assert.equal(validate(p).ok, true);
+  const h = buildHouse(p);
+  let glass = 0, frames = 0;
+  h.root.traverse((m) => { if (m.userData?.openingId === o.id && m.userData.kind === "glass") glass++; if (m.userData?.openingId === o.id && m.userData.kind === "frame") frames++; });
+  assert.equal(glass, 2, "two glazed panels");
+  assert.equal(frames, 8, "four frame bars per panel");
+});

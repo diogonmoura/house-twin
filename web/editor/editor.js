@@ -55,6 +55,7 @@ export function openEditor(ctx, opts = {}) {
     ["wall", "▭", L("Parede", "Wall")],
     ["room", "⬠", L("Divisão", "Room")],
     ["door", "🚪", L("Porta", "Door")],
+    ["sliding", "↔", L("Porta de correr", "Sliding door")],
     ["window", "🪟", L("Janela", "Window")],
     ["garage", "⛩", L("Portão", "Garage door")],
     ["delete", "🗑", L("Apagar", "Delete")],
@@ -93,6 +94,7 @@ export function openEditor(ctx, opts = {}) {
       door: L("Clique numa parede para pôr uma porta.", "Click a wall to add a door."),
       window: L("Clique numa parede para pôr uma janela.", "Click a wall to add a window."),
       garage: L("Clique numa parede para pôr um portão.", "Click a wall to add a garage door."),
+      sliding: L("Clique numa parede para pôr uma porta de correr.", "Click a wall to add a sliding door."),
       delete: L("Clique num elemento para o apagar.", "Click an element to delete it."),
       calibrate: L("Clique em dois pontos da planta do piso e indique a distância real entre eles.", "Click two points on the floor plan and enter the real distance between them."),
     }[t];
@@ -216,8 +218,15 @@ export function openEditor(ctx, opts = {}) {
       const Lw = wallLength(w), ux = (w.b[0] - w.a[0]) / Lw, uy = (w.b[1] - w.a[1]) / Lw;
       const p0 = [w.a[0] + ux * o.offset, w.a[1] + uy * o.offset], p1 = [w.a[0] + ux * (o.offset + o.width), w.a[1] + uy * (o.offset + o.width)];
       const on = sel?.type === "opening" && sel.id === o.id;
-      const col = on ? "#ffffff" : o.type === "window" ? "#5ce1ff" : o.type === "garage" ? "#ffb547" : o.type === "door" ? "#c48a5c" : "#7a8796";
+      const col = on ? "#ffffff" : o.type === "window" ? "#5ce1ff" : o.type === "garage" ? "#ffb547" : o.type === "sliding" ? "#7fd6a8" : o.type === "door" ? "#c48a5c" : "#7a8796";
       el("line", { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: col, "stroke-width": (w.thickness ?? 0.2) + px * 2, "data-opening": o.id }, svg);
+      if (o.type === "sliding") { // two parallel tracks, half overlapping
+        const nx = -uy, ny = ux, d = Math.min(0.08, (w.thickness ?? 0.2) / 3), mid = o.offset + o.width / 2, q = (s, k) => [w.a[0] + ux * s + nx * d * k, w.a[1] + uy * s + ny * d * k];
+        for (const [s0, s1, k] of [[o.offset, mid + 0.05, 1], [mid - 0.05, o.offset + o.width, -1]]) {
+          const A = q(s0, k), B = q(s1, k);
+          el("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: "rgba(0,0,0,.55)", "stroke-width": px * 1.4, "pointer-events": "none" }, svg);
+        }
+      }
       if (o.type === "door") { // swing arc
         const nx = -uy, ny = ux, r = o.width;
         el("path", { d: `M ${p0[0] + nx * r} ${p0[1] + ny * r} A ${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}`, fill: "none", stroke: "rgba(196,138,92,.6)", "stroke-width": px * 1.2, "pointer-events": "none" }, svg);
@@ -412,13 +421,13 @@ export function openEditor(ctx, opts = {}) {
       if (roomPts && roomPts.length >= 3 && Math.hypot(q[0] - roomPts[0][0], q[1] - roomPts[0][1]) < 0.3) return closeRoom();
       roomPts = roomPts ? [...roomPts, q] : [q]; draw(); return;
     }
-    if (["door", "window", "garage"].includes(tool)) {
+    if (["door", "sliding", "window", "garage"].includes(tool)) {
       const nw = nearestWall(p);
       if (!nw) return ctx.toast(L("Clique em cima de uma parede", "Click on a wall"));
-      const width = tool === "door" ? 0.9 : tool === "garage" ? 2.6 : 1.2;
+      const width = tool === "door" ? 0.9 : tool === "garage" ? 2.6 : tool === "sliding" ? 2.0 : 1.2;
       const Lw = wallLength(nw.w);
       if (Lw < width + 0.1) return ctx.toast(L("Parede demasiado curta", "Wall too short"));
-      const o = { id: uid("o"), wall: nw.w.id, type: tool, width, height: tool === "window" ? 1.2 : tool === "garage" ? 2.3 : 2.1, sill: tool === "window" ? 0.9 : 0, offset: r2(Math.max(0, Math.min(Lw - width, nw.s - width / 2))) };
+      const o = { id: uid("o"), wall: nw.w.id, type: tool, width, height: tool === "window" ? 1.2 : tool === "garage" ? 2.3 : tool === "sliding" ? 2.15 : 2.1, sill: tool === "window" ? 0.9 : 0, offset: r2(Math.max(0, Math.min(Lw - width, nw.s - width / 2))) };
       f.openings.push(o); sel = { type: "opening", id: o.id }; commit(); draw(); renderProps(); return;
     }
     if (tool === "calibrate") {
