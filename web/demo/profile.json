@@ -695,8 +695,8 @@
      "id": "o_office_win",
      "wall": "w_east_facade",
      "type": "window",
-     "offset": 4.56,
-     "width": 1.02,
+     "offset": 4.585,
+     "width": 0.97,
      "sill": 0.05,
      "height": 2.15
     },
@@ -975,6 +975,18 @@
      ],
      "band": "5",
      "tx_dbm": 20
+    },
+    {
+     "id": "ap2",
+     "label": "Repetidor Wi-Fi (suite)",
+     "floor": "f4",
+     "pos": [
+      3.3,
+      2.06
+     ],
+     "band": "5",
+     "tx_dbm": 17,
+     "height": 1.6
     }
    ],
    "survey": [
@@ -1169,34 +1181,176 @@
      "rot_deg": 90
     },
     {
-     "id": "fu3",
+     "id": "b1_bed",
      "type": "bed_double",
      "floor": "f4",
      "pos": [
-      1.9,
-      2.4
+      1.48,
+      2.16
      ],
      "rot_deg": 90
     },
     {
-     "id": "fu4",
-     "type": "bed_double",
+     "id": "b1_side1",
+     "type": "side",
      "floor": "f4",
      "pos": [
-      9.0,
-      1.4
+      0.78,
+      1.21
      ],
      "rot_deg": 90
     },
     {
-     "id": "fu5",
+     "id": "b1_side2",
+     "type": "side",
+     "floor": "f4",
+     "pos": [
+      0.78,
+      3.13
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "b1_armchair",
+     "type": "armchair",
+     "floor": "f4",
+     "pos": [
+      3.03,
+      0.68
+     ],
+     "rot_deg": 0,
+     "label": "Cadeirão"
+    },
+    {
+     "id": "b1_wardrobe_l",
+     "type": "wardrobe",
+     "floor": "f4",
+     "pos": [
+      0.88,
+      4.66
+     ],
+     "rot_deg": 90,
+     "w": 1.9,
+     "d": 0.85,
+     "h": 2.5
+    },
+    {
+     "id": "b1_wardrobe_r",
+     "type": "wardrobe",
+     "floor": "f4",
+     "pos": [
+      2.93,
+      4.66
+     ],
+     "rot_deg": 90,
+     "w": 1.9,
+     "d": 0.85,
+     "h": 2.5
+    },
+    {
+     "id": "of_desk",
      "type": "desk",
      "floor": "f4",
      "pos": [
-      5.3,
-      1.6
+      3.83,
+      0.91
      ],
-     "rot_deg": 0
+     "rot_deg": 90,
+     "w": 1.2,
+     "d": 0.6
+    },
+    {
+     "id": "of_sofa",
+     "type": "sofa",
+     "floor": "f4",
+     "pos": [
+      6.7,
+      1.31
+     ],
+     "rot_deg": 90,
+     "w": 1.9,
+     "d": 0.8,
+     "label": "Sofá-cama"
+    },
+    {
+     "id": "of_dresser",
+     "type": "side",
+     "floor": "f4",
+     "pos": [
+      5.88,
+      2.06
+     ],
+     "rot_deg": 0,
+     "w": 0.8,
+     "d": 0.5,
+     "h": 0.9,
+     "label": "Cómoda"
+    },
+    {
+     "id": "b2_bed",
+     "type": "bed_single",
+     "floor": "f4",
+     "pos": [
+      9.7,
+      1.46
+     ],
+     "rot_deg": 0,
+     "w": 0.8,
+     "d": 1.5,
+     "h": 0.5
+    },
+    {
+     "id": "b2_cot",
+     "type": "bed_single",
+     "floor": "f4",
+     "pos": [
+      8.13,
+      3.08
+     ],
+     "rot_deg": 90,
+     "w": 0.65,
+     "d": 1.25,
+     "h": 0.9,
+     "label": "Berço"
+    },
+    {
+     "id": "b2_dresser",
+     "type": "side",
+     "floor": "f4",
+     "pos": [
+      9.83,
+      2.91
+     ],
+     "rot_deg": 90,
+     "w": 0.95,
+     "d": 0.5,
+     "h": 0.9,
+     "label": "Cómoda"
+    },
+    {
+     "id": "b2_rocker",
+     "type": "armchair",
+     "floor": "f4",
+     "pos": [
+      7.66,
+      0.98
+     ],
+     "rot_deg": 0,
+     "label": "Cadeira de baloiço"
+    },
+    {
+     "id": "b2_shelf",
+     "type": "shelf",
+     "floor": "f4",
+     "pos": [
+      5.63,
+      3.36
+     ],
+     "rot_deg": 0,
+     "w": 1.7,
+     "d": 0.35,
+     "h": 2.4,
+     "label": "Estante"
     }
    ],
    "overrides": {}
@@ -1206,19 +1360,27 @@
    "items": [
     {
      "id": "cam1",
-     "label": "Entrada",
+     "label": "Monitor (quarto 2)",
      "floor": "f4",
      "pos": [
-      3.75,
-      8.7
+      9.98,
+      2.66
      ],
-     "height": 2.4,
-     "yaw_deg": -15,
+     "height": 1.8,
+     "yaw_deg": 165,
      "fov_deg": 90
     }
    ]
   }
  },
  "notes": "Traced from the flat's sales floor plan (scale bar 34.02 pt/m). Plan +x bearing 181 deg: the top wall of the plan (bedroom facade) faces 91 deg E. Location rounded to about 1 km. 'slab_above' stands in for the floor above and its balconies, so they shade the windows like the real building.",
- "demo": true
+ "demo": true,
+ "photo_notes": {
+  "batch1": [
+   "Suite bathroom: walk-in shower about 1.6 m wide where the plan shows the bathtub; double vanity; wall-hung WC and bidet.",
+   "WC off the hall: single vanity, square shower, wall-hung WC (as on the plan).",
+   "Air conditioners: suite (wall near the window), office (wall by the door), bedroom 2 (south wall).",
+   "Floors: oak; walls: light grey-green paint; doors and wardrobes: oak veneer, floor to ceiling."
+  ]
+ }
 }
