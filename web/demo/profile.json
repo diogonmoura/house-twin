@@ -447,7 +447,8 @@
        0.56,
        5.63
       ]
-     ]
+     ],
+     "finish": "wood"
     },
     {
      "id": "office",
@@ -470,7 +471,8 @@
        3.5,
        2.36
       ]
-     ]
+     ],
+     "finish": "wood"
     },
     {
      "id": "bed2",
@@ -501,7 +503,8 @@
        7.23,
        2.46
       ]
-     ]
+     ],
+     "finish": "wood"
     },
     {
      "id": "hall",
@@ -524,11 +527,12 @@
        3.5,
        6.53
       ]
-     ]
+     ],
+     "finish": "wood"
     },
     {
      "id": "store",
-     "name": "Arrumos",
+     "name": "Armário",
      "type": "storage",
      "polygon": [
       [
@@ -547,7 +551,8 @@
        4.77,
        4.16
       ]
-     ]
+     ],
+     "finish": "wood"
     },
     {
      "id": "bath2",
@@ -570,7 +575,8 @@
        4.77,
        6.47
       ]
-     ]
+     ],
+     "finish": "tile_dark"
     },
     {
      "id": "bath1",
@@ -593,7 +599,8 @@
        0.56,
        7.66
       ]
-     ]
+     ],
+     "finish": "tile_dark"
     },
     {
      "id": "entry",
@@ -624,7 +631,8 @@
        3.5,
        8.46
       ]
-     ]
+     ],
+     "finish": "wood"
     },
     {
      "id": "living",
@@ -655,7 +663,8 @@
        0.56,
        14.59
       ]
-     ]
+     ],
+     "finish": "wood"
     },
     {
      "id": "kitchen",
@@ -678,7 +687,8 @@
        4.75,
        14.59
       ]
-     ]
+     ],
+     "finish": "tile_dark"
     }
    ],
    "openings": [
@@ -752,7 +762,8 @@
      "offset": 0.18,
      "width": 0.9,
      "sill": 0,
-     "height": 2.1
+     "height": 2.1,
+     "style": "pocket"
     },
     {
      "id": "o_bed2_door",
@@ -773,22 +784,14 @@
      "height": 2.1
     },
     {
-     "id": "o_store_door",
-     "wall": "w_store_front",
-     "type": "door",
-     "offset": 0.16,
-     "width": 1.1,
-     "sill": 0,
-     "height": 2.1
-    },
-    {
      "id": "o_hall_door",
      "wall": "w_hall_entry",
      "type": "door",
      "offset": 0.18,
      "width": 0.9,
      "sill": 0,
-     "height": 2.1
+     "height": 2.1,
+     "style": "pocket"
     },
     {
      "id": "o_bath1_door",
@@ -797,7 +800,8 @@
      "offset": 0.98,
      "width": 0.84,
      "sill": 0,
-     "height": 2.1
+     "height": 2.1,
+     "style": "pocket"
     }
    ],
    "plan": null,

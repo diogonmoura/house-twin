@@ -108,3 +108,14 @@ test("a hinged door can hinge at either jamb and open to either side", async () 
   assert.ok(a.x < 2.45 && c.x < 2.45, "hinged at the start jamb (x = 2)");
   assert.ok(b.x > 2.45 && d.x > 2.45, "hinged at the end jamb (x = 2.9)");
 });
+
+test("a room's floor finish sets its floor material", async () => {
+  const { buildHouse, finishMaterial } = await import("../web/engine/build3d.js");
+  const room = (finish) => ({ id: finish || "plain", name: "R", type: "bedroom", polygon: [[0, 0], [3, 0], [3, 3], [0, 3]], ...(finish ? { finish } : {}) });
+  const h = buildHouse({ floors: [{ id: "f", name: "F", elevation: 0, height: 2.6, walls: [], openings: [], rooms: [room("wood"), room("tile_dark"), room()] }] });
+  const mats = Object.fromEntries(h.floors.get("f").roomMeshes.map((m) => [m.userData.roomId, m.material]));
+  assert.equal(mats.wood.color.getHex(), finishMaterial("wood").color.getHex());
+  assert.ok(mats.tile_dark.color.getHex() < 0x505050, "dark tiles are dark");
+  assert.notEqual(mats.plain.color.getHex(), mats.wood.color.getHex(), "no finish keeps the room type colour");
+  assert.equal(finishMaterial("marble"), null);
+});
