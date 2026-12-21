@@ -139,22 +139,6 @@
     "y": 0,
     "height": 1.0,
     "thickness": 0.05
-   },
-   {
-    "id": "common_core",
-    "type": "wall",
-    "label": "Átrio comum (sem sol direto)",
-    "a": [
-     7.9,
-     3.84
-    ],
-    "b": [
-     7.9,
-     14.86
-    ],
-    "y": 0,
-    "height": 3.0,
-    "thickness": 0.2
    }
   ]
  },
