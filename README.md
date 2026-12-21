@@ -4,7 +4,7 @@ A forkable digital twin of your home. Draw (or let AI draft) your floor plans in
 
 It runs on **your** infrastructure: free on Cloudflare Workers, or in Docker on a Raspberry Pi next to Home Assistant. There is no central server, no account and no telemetry.
 
-![Sun exposure on the demo house](docs/screenshot-sun.jpg)
+![Sun exposure on the demo flat](docs/screenshot-sun.jpg)
 
 **Try the demo:** a read-only preview of a real flat (a T2+1 on the 4th floor in Porto, location rounded to about 1 km). You can run the whole setup guide and the editor; anything you save stays in your browser.
 
@@ -26,7 +26,7 @@ It runs on **your** infrastructure: free on Cloudflare Workers, or in Docker on 
 | **Half-height walls** | The lower part of every wall is solid and the upper part is glass with faint edges, so you can see into the rooms from any angle. Shadows still use full walls. Set `display.walls` to `"half"` (default) or `"full"` and `display.wall_cut` (metres, default 1.2); The ⋯ menu switches it. Roofs hide in the house view and show in the roof view. |
 | **Languages** | English and European Portuguese (`?lang=pt` / `?lang=en`). |
 
-![Editor with an AI-drafted plan](docs/screenshot-editor.jpg)
+![Editor with the demo flat](docs/screenshot-editor.jpg)
 
 ## Setup guide
 

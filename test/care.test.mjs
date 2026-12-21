@@ -5,7 +5,7 @@ import { handleApi } from "../server/core.js";
 import { dailyReminder, pushAll } from "../server/care.js";
 import { wateringInterval, duePlants, sanitizeAnalysis } from "../web/profile/plantcare.js";
 
-const demo = JSON.parse(readFileSync(new URL("./fixtures/sample-house.json", import.meta.url)));
+const demo = JSON.parse(readFileSync(new URL("../web/demo/profile.json", import.meta.url)));
 function mem() { const m = new Map(); return { m, get: async (k, t) => { const v = m.get(k); if (v == null) return null; return t === "json" ? JSON.parse(v) : t === "bytes" ? v : v; }, put: async (k, v) => void m.set(k, v), delete: async (k) => void m.delete(k) }; }
 const deps = (storage) => ({ storage, target: "node", demoProfile: async () => demo, setupCode: async () => "open-sesame-123" });
 const req = (path, init = {}) => new Request(`https://house.test${path}`, init);

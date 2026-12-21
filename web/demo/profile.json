@@ -139,6 +139,22 @@
     "y": 0,
     "height": 1.0,
     "thickness": 0.05
+   },
+   {
+    "id": "common_core",
+    "type": "wall",
+    "label": "Átrio comum (sem sol direto)",
+    "a": [
+     7.9,
+     3.84
+    ],
+    "b": [
+     7.9,
+     14.86
+    ],
+    "y": 0,
+    "height": 3.0,
+    "thickness": 0.2
    }
   ]
  },
@@ -826,7 +842,383 @@
   "walls": "half",
   "wall_cut": 1.2
  },
- "modules": {},
+ "modules": {
+  "plants": {
+   "enabled": true,
+   "items": [
+    {
+     "id": "pl1",
+     "name": "Monstera",
+     "species": "Monstera deliciosa",
+     "floor": "f4",
+     "pos": [
+      1.2,
+      11.0
+     ],
+     "light": "medium",
+     "water_every_days": 7,
+     "last_watered": -3
+    },
+    {
+     "id": "pl2",
+     "name": "Figueira-lira",
+     "species": "Ficus lyrata",
+     "floor": "f4",
+     "pos": [
+      1.0,
+      14.2
+     ],
+     "light": "high",
+     "water_every_days": 7,
+     "last_watered": -8
+    },
+    {
+     "id": "pl3",
+     "name": "Jiboia",
+     "species": "Epipremnum aureum",
+     "floor": "f4",
+     "pos": [
+      6.8,
+      0.7
+     ],
+     "light": "low",
+     "water_every_days": 10,
+     "last_watered": -2
+    },
+    {
+     "id": "pl4",
+     "name": "Manjericão",
+     "species": "Ocimum basilicum",
+     "floor": "f4",
+     "pos": [
+      5.9,
+      14.3
+     ],
+     "light": "high",
+     "water_every_days": 2,
+     "last_watered": -2
+    },
+    {
+     "id": "pl5",
+     "name": "Espada-de-são-jorge",
+     "species": "Dracaena trifasciata",
+     "floor": "f4",
+     "pos": [
+      0.9,
+      0.8
+     ],
+     "light": "low",
+     "water_every_days": 21,
+     "last_watered": -5
+    },
+    {
+     "id": "pl6",
+     "name": "Lírio-da-paz",
+     "species": "Spathiphyllum wallisii",
+     "floor": "f4",
+     "pos": [
+      9.7,
+      3.0
+     ],
+     "light": "medium",
+     "water_every_days": 6,
+     "last_watered": -6
+    },
+    {
+     "id": "pl7",
+     "name": "Oliveira",
+     "species": "Olea europaea",
+     "floor": "f4",
+     "pos": [
+      0.6,
+      15.4
+     ],
+     "outdoor": true,
+     "light": "high",
+     "water_every_days": 14,
+     "last_watered": -4
+    },
+    {
+     "id": "pl8",
+     "name": "Alfazema",
+     "species": "Lavandula angustifolia",
+     "floor": "f4",
+     "pos": [
+      5.0,
+      -0.6
+     ],
+     "outdoor": true,
+     "light": "high",
+     "water_every_days": 10,
+     "last_watered": -12
+    }
+   ]
+  },
+  "wifi": {
+   "enabled": true,
+   "ssid": "DemoNet",
+   "model": {
+    "pl0_db": 40,
+    "n": 2.8,
+    "wall_db": 4,
+    "ext_wall_db": 9,
+    "floor_db": 15
+   },
+   "aps": [
+    {
+     "id": "ap1",
+     "label": "Router (entrada)",
+     "floor": "f4",
+     "pos": [
+      6.3,
+      7.2
+     ],
+     "band": "5",
+     "tx_dbm": 20
+    }
+   ],
+   "survey": [
+    {
+     "floor": "f4",
+     "pos": [
+      2.0,
+      12.0
+     ],
+     "rssi": -55
+    },
+    {
+     "floor": "f4",
+     "pos": [
+      9.0,
+      2.0
+     ],
+     "rssi": -68
+    },
+    {
+     "floor": "f4",
+     "pos": [
+      1.5,
+      2.0
+     ],
+     "rssi": -66
+    },
+    {
+     "floor": "f4",
+     "pos": [
+      5.6,
+      11.5
+     ],
+     "rssi": -50
+    }
+   ]
+  },
+  "homeassistant": {
+   "enabled": true,
+   "entities": [
+    {
+     "id": "e1",
+     "entity_id": "sensor.demo_living_temperature",
+     "label": "Temperatura da sala",
+     "kind": "sensor",
+     "floor": "f4",
+     "pos": [
+      2.6,
+      10.5
+     ]
+    },
+    {
+     "id": "e2",
+     "entity_id": "light.demo_kitchen",
+     "label": "Luz da cozinha",
+     "kind": "light",
+     "floor": "f4",
+     "pos": [
+      5.7,
+      12.0
+     ]
+    },
+    {
+     "id": "e3",
+     "entity_id": "binary_sensor.demo_front_door",
+     "label": "Porta de entrada",
+     "kind": "binary_sensor",
+     "floor": "f4",
+     "pos": [
+      6.4,
+      7.2
+     ]
+    },
+    {
+     "id": "e4",
+     "entity_id": "sensor.demo_bedroom_humidity",
+     "label": "Humidade da suite",
+     "kind": "sensor",
+     "floor": "f4",
+     "pos": [
+      2.0,
+      3.0
+     ]
+    },
+    {
+     "id": "e5",
+     "entity_id": "cover.demo_living_blind",
+     "label": "Estore da sala",
+     "kind": "cover",
+     "floor": "f4",
+     "pos": [
+      2.4,
+      14.4
+     ]
+    }
+   ],
+   "mock_states": {
+    "sensor.demo_living_temperature": {
+     "state": "21.4",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     }
+    },
+    "light.demo_kitchen": {
+     "state": "on",
+     "attributes": {}
+    },
+    "binary_sensor.demo_front_door": {
+     "state": "off",
+     "attributes": {
+      "device_class": "door"
+     }
+    },
+    "sensor.demo_bedroom_humidity": {
+     "state": "54",
+     "attributes": {
+      "unit_of_measurement": "%"
+     }
+    },
+    "cover.demo_living_blind": {
+     "state": "open",
+     "attributes": {}
+    }
+   },
+   "mock_automations": [
+    {
+     "entity_id": "automation.ht_kitchen_dusk",
+     "id": "ht_kitchen_dusk",
+     "name": "Luz da cozinha ao anoitecer",
+     "state": "on",
+     "last_triggered": null,
+     "spec": {
+      "id": "ht_kitchen_dusk",
+      "alias": "Luz da cozinha ao anoitecer",
+      "trigger": {
+       "type": "sun",
+       "event": "sunset",
+       "offset_min": -15
+      },
+      "actions": [
+       {
+        "entity_id": "light.demo_kitchen",
+        "service": "turn_on"
+       }
+      ]
+     }
+    },
+    {
+     "entity_id": "automation.ht_blind_morning",
+     "id": "ht_blind_morning",
+     "name": "Abrir estore às 8h",
+     "state": "off",
+     "last_triggered": null,
+     "spec": {
+      "id": "ht_blind_morning",
+      "alias": "Abrir estore às 8h",
+      "trigger": {
+       "type": "time",
+       "at": "08:00"
+      },
+      "actions": [
+       {
+        "entity_id": "cover.demo_living_blind",
+        "service": "open_cover"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "furniture": {
+   "enabled": true,
+   "items": [
+    {
+     "id": "fu1",
+     "type": "sofa",
+     "floor": "f4",
+     "pos": [
+      3.0,
+      12.6
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu2",
+     "type": "table",
+     "floor": "f4",
+     "pos": [
+      2.0,
+      10.4
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu3",
+     "type": "bed_double",
+     "floor": "f4",
+     "pos": [
+      1.9,
+      2.4
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu4",
+     "type": "bed_double",
+     "floor": "f4",
+     "pos": [
+      9.0,
+      1.4
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu5",
+     "type": "desk",
+     "floor": "f4",
+     "pos": [
+      5.3,
+      1.6
+     ],
+     "rot_deg": 0
+    }
+   ],
+   "overrides": {}
+  },
+  "cameras": {
+   "enabled": true,
+   "items": [
+    {
+     "id": "cam1",
+     "label": "Entrada",
+     "floor": "f4",
+     "pos": [
+      3.75,
+      8.7
+     ],
+     "height": 2.4,
+     "yaw_deg": -15,
+     "fov_deg": 90
+    }
+   ]
+  }
+ },
  "notes": "Traced from the flat's sales floor plan (scale bar 34.02 pt/m). Plan +x bearing 181 deg: the top wall of the plan (bedroom facade) faces 91 deg E. Location rounded to about 1 km. 'slab_above' stands in for the floor above and its balconies, so they shade the windows like the real building.",
  "demo": true
 }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validate, migrate, scrub, emptyProfile, roundedLocation, bearingFromNorthArrow, northArrowFromBearing } from "../web/profile/profile.js";
 
-const demo = JSON.parse(readFileSync(new URL("./fixtures/sample-house.json", import.meta.url)));
+const demo = JSON.parse(readFileSync(new URL("../web/demo/profile.json", import.meta.url)));
 
 test("demo profile is valid", () => assert.deepEqual(validate(demo).errors, []));
 test("empty profile is valid", () => assert.ok(validate(emptyProfile()).ok));
@@ -14,7 +14,7 @@ test("opening must fit its wall", () => {
 });
 test("Google imagery is refused", () => {
   const p = structuredClone(demo);
-  p.site.aerial.source = "google";
+  p.site.aerial = { source: "google" };
   assert.match(validate(p).errors.join(), /Google/);
 });
 test("unknown module is refused", () => {
@@ -27,7 +27,7 @@ test("migrate fills defaults", () => {
   assert.equal(p.version, 1);
 });
 test("scrub removes location, networks, names and images", () => {
-  const s = scrub(demo);
+  const s = scrub({ ...structuredClone(demo), site: { ...demo.site, aerial: { asset: "aerial", source: "upload" } }, assets: [{ id: "aerial", kind: "aerial", path: "/x.svg", mime: "image/svg+xml" }] });
   assert.equal(s.location.lat, null);
   assert.equal(s.site.aerial, null);
   assert.deepEqual(s.assets, []);
