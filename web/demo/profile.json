@@ -528,7 +528,7 @@
     },
     {
      "id": "store",
-     "name": "Arrumos",
+     "name": "Armário",
      "type": "storage",
      "polygon": [
       [
@@ -774,15 +774,6 @@
      "height": 2.1
     },
     {
-     "id": "o_store_door",
-     "wall": "w_store_front",
-     "type": "door",
-     "offset": 0.16,
-     "width": 1.1,
-     "sill": 0,
-     "height": 2.1
-    },
-    {
      "id": "o_hall_door",
      "wall": "w_hall_entry",
      "type": "door",
@@ -790,7 +781,7 @@
      "width": 0.9,
      "sill": 0,
      "height": 2.1,
-     "style": "sliding"
+     "style": "pocket"
     },
     {
      "id": "o_bath1_door",
@@ -800,7 +791,7 @@
      "width": 0.84,
      "sill": 0,
      "height": 2.1,
-     "style": "sliding"
+     "style": "pocket"
     }
    ],
    "plan": null,
