@@ -51,3 +51,13 @@ test("wall display settings are checked", () => {
   p.display = { walls: "full", wall_cut: 1.5 };
   assert.deepEqual(validate(p).errors, []);
 });
+
+test("door style: swing, sliding or pocket", () => {
+  const p = structuredClone(demo);
+  const d = p.floors[0].openings.find((o) => o.type === "door");
+  d.style = "sliding"; assert.deepEqual(validate(p).errors, []);
+  d.style = "pocket"; assert.deepEqual(validate(p).errors, []);
+  d.style = "revolving"; assert.match(validate(p).errors.join(), /style/);
+  delete d.style; d.hinge = "end"; d.side = "-"; assert.deepEqual(validate(p).errors, []);
+  d.hinge = "left"; d.side = "in"; assert.match(validate(p).errors.join(), /hinge.*side|side.*hinge/s);
+});

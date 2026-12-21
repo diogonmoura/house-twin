@@ -76,3 +76,35 @@ test("half-height walls: solid below the cut, glass above, and the sun still see
   full.root.traverse((o) => { if (o.userData?.ghost) fullGhosts++; });
   assert.equal(fullGhosts, 0);
 });
+
+test("sliding and pocket doors run along the wall instead of swinging", async () => {
+  const { buildHouse } = await import("../web/engine/build3d.js");
+  const wall = { id: "w", a: [0, 0], b: [6, 0], thickness: 0.2 };
+  const house = (style) => buildHouse({ floors: [{ id: "f", name: "F", elevation: 0, height: 2.6, walls: [wall], rooms: [],
+    openings: [{ id: "d", wall: "w", type: "door", offset: 1, width: 0.9, height: 2.1, sill: 0, ...(style ? { style } : {}) }] }], display: { walls: "full" } });
+  const leaf = (h) => { let m; h.root.traverse((o) => { if (o.userData?.kind === "door") m = o; }); h.root.updateMatrixWorld(true); return new THREE.Box3().setFromObject(m); };
+  const swing = leaf(house()), slide = leaf(house("sliding")), pocket = leaf(house("pocket"));
+  assert.ok(swing.max.z - swing.min.z > 0.3, "a hinged door stands ajar, away from the wall");
+  for (const b of [slide, pocket]) {
+    assert.ok(b.max.z - b.min.z < 0.06, "the leaf stays parallel to the wall");
+    assert.ok(b.min.x > 1 + 0.5 && b.max.x < 6, "it is slid 60% open along the wall");
+  }
+  assert.ok(Math.abs((pocket.min.z + pocket.max.z) / 2) < 0.01, "a pocket leaf sits inside the wall");
+  assert.ok((slide.min.z + slide.max.z) / 2 > 0.1, "a sliding leaf runs on the wall's face");
+});
+
+test("a hinged door can hinge at either jamb and open to either side", async () => {
+  const { buildHouse } = await import("../web/engine/build3d.js");
+  const wall = { id: "w", a: [0, 0], b: [6, 0], thickness: 0.2 };
+  const leaf = (extra) => {
+    const h = buildHouse({ floors: [{ id: "f", name: "F", elevation: 0, height: 2.6, walls: [wall], rooms: [],
+      openings: [{ id: "d", wall: "w", type: "door", offset: 2, width: 0.9, height: 2.1, sill: 0, ...extra }] }], display: { walls: "full" } });
+    let m; h.root.traverse((o) => { if (o.userData?.kind === "door") m = o; }); h.root.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(m); return { x: (b.min.x + b.max.x) / 2, z: (b.min.z + b.max.z) / 2 };
+  };
+  const a = leaf({}), b = leaf({ hinge: "end" }), c = leaf({ side: "-" }), d = leaf({ hinge: "end", side: "-" });
+  assert.ok(a.z > 0.1 && b.z > 0.1, "default side is +, the plan's +y here");
+  assert.ok(c.z < -0.1 && d.z < -0.1, "side - opens the other way");
+  assert.ok(a.x < 2.45 && c.x < 2.45, "hinged at the start jamb (x = 2)");
+  assert.ok(b.x > 2.45 && d.x > 2.45, "hinged at the end jamb (x = 2.9)");
+});

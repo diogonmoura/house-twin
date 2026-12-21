@@ -1,9 +1,22 @@
 // 2D plan editor: walls, rooms, doors and windows, floors, roof, plan underlay, item placement.
 // Works on a copy of the profile; nothing is stored until "Save".
-import { validate, uid, wallLength, OPENING_TYPES, ROOF_TYPES } from "../profile/profile.js";
+import { validate, uid, wallLength, OPENING_TYPES, ROOF_TYPES, DOOR_STYLES } from "../profile/profile.js";
 import { getLang } from "../i18n.js";
 import { cleanImage } from "../api.js";
 import { furnitureSize } from "../engine/furniture.js";
+
+/* Door hinge and swing in the words people use. Standing on the side a door opens into (o.side) and facing the wall,
+ * the wall's b end is on your right when that side is "+", and its a end when it is "-". */
+const hingeLR = (o) => ((o.hinge === "end") === (o.side !== "-") ? "R" : "L");
+const setHingeLR = (o, lr) => { const end = (lr === "R") === (o.side !== "-"); if (end) o.hinge = "end"; else delete o.hinge; };
+const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+function sideName(f, o, v) {
+  const w = f.walls.find((x) => x.id === o.wall); if (!w) return v;
+  const Lw = wallLength(w), ux = (w.b[0] - w.a[0]) / Lw, uy = (w.b[1] - w.a[1]) / Lw, sd = v === "-" ? -1 : 1, m = o.offset + o.width / 2;
+  const p = [w.a[0] + ux * m - uy * sd * 0.4, w.a[1] + uy * m + ux * sd * 0.4];
+  const r = f.rooms.find((x) => inPoly(p, x.polygon));
+  return r ? r.name : v === "+" ? L("Este lado", "This side") : L("Outro lado", "Other side");
+}
 
 const NS = "http://www.w3.org/2000/svg";
 const ROOM_TYPES = ["living", "kitchen", "bedroom", "bathroom", "hall", "office", "garage", "stairs", "outdoor", "other"];
@@ -218,10 +231,17 @@ export function openEditor(ctx, opts = {}) {
       const on = sel?.type === "opening" && sel.id === o.id;
       const col = on ? "#ffffff" : o.type === "window" ? "#5ce1ff" : o.type === "garage" ? "#ffb547" : o.type === "door" ? "#c48a5c" : "#7a8796";
       el("line", { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: col, "stroke-width": (w.thickness ?? 0.2) + px * 2, "data-opening": o.id }, svg);
-      if (o.type === "door") { // swing arc
-        const nx = -uy, ny = ux, r = o.width;
-        el("path", { d: `M ${p0[0] + nx * r} ${p0[1] + ny * r} A ${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}`, fill: "none", stroke: "rgba(196,138,92,.6)", "stroke-width": px * 1.2, "pointer-events": "none" }, svg);
-        el("line", { x1: p0[0], y1: p0[1], x2: p0[0] + nx * r, y2: p0[1] + ny * r, stroke: "rgba(196,138,92,.8)", "stroke-width": px * 1.5, "pointer-events": "none" }, svg);
+      if (o.type === "door" && (o.style === "sliding" || o.style === "pocket")) { // leaf parallel to the wall, half open, with its track
+        const nx = -uy, ny = ux, off = o.style === "sliding" ? ((o.side === "-" ? -1 : 1) * ((w.thickness ?? 0.2) / 2 + px * 3)) : 0, sh = ((o.hinge ? o.hinge === "end" : o.offset + 1.6 * o.width <= Lw || o.offset < 0.6 * o.width) ? 1 : -1) * 0.6 * o.width;
+        const q = (s, k = off) => [w.a[0] + ux * s + nx * k, w.a[1] + uy * s + ny * k];
+        const a0 = q(o.offset + sh), a1 = q(o.offset + sh + o.width), t0 = q(Math.min(o.offset, o.offset + sh)), t1 = q(Math.max(o.offset + o.width, o.offset + sh + o.width));
+        el("line", { x1: t0[0], y1: t0[1], x2: t1[0], y2: t1[1], stroke: "rgba(196,138,92,.45)", "stroke-width": px * 1, "stroke-dasharray": `${px * 3} ${px * 2}`, "pointer-events": "none" }, svg);
+        el("line", { x1: a0[0], y1: a0[1], x2: a1[0], y2: a1[1], stroke: "rgba(196,138,92,.95)", "stroke-width": px * 3, "pointer-events": "none" }, svg);
+      } else if (o.type === "door") { // swing arc, from the hinge jamb towards o.side
+        const sd = o.side === "-" ? -1 : 1, atEnd = o.hinge === "end", nx = -uy * sd, ny = ux * sd, r = o.width;
+        const h = atEnd ? p1 : p0, j = atEnd ? p0 : p1, sweep = (atEnd ? -1 : 1) * sd > 0 ? 1 : 0;
+        el("path", { d: `M ${h[0] + nx * r} ${h[1] + ny * r} A ${r} ${r} 0 0 ${sweep} ${j[0]} ${j[1]}`, fill: "none", stroke: "rgba(196,138,92,.6)", "stroke-width": px * 1.2, "pointer-events": "none" }, svg);
+        el("line", { x1: h[0], y1: h[1], x2: h[0] + nx * r, y2: h[1] + ny * r, stroke: "rgba(196,138,92,.8)", "stroke-width": px * 1.5, "pointer-events": "none" }, svg);
       }
     }
     // items from modules
@@ -287,6 +307,9 @@ export function openEditor(ctx, opts = {}) {
       const o = f.openings.find((x) => x.id === sel.id);
       h = `<div class="kicker">${L("Abertura", "Opening")}</div><label class="f">${L("Tipo", "Type")}</label><select id="pY">${OPENING_TYPES.map((t) => `<option ${t === o.type ? "selected" : ""}>${t}</option>`).join("")}</select>
         ${num("pW", L("Largura (m)", "Width (m)"), o.width)}${num("pH", L("Altura (m)", "Height (m)"), o.height)}${num("pS", L("Peitoril (m)", "Sill (m)"), o.sill || 0)}${num("pO", L("Distância ao início da parede (m)", "Offset from wall start (m)"), o.offset)}
+        ${o.type === "door" ? `<label class="f">${L("Abertura da porta", "How it opens")}</label><select id="pSt">${DOOR_STYLES.map((t) => `<option value="${t}" ${(o.style || "swing") === t ? "selected" : ""}>${{ swing: L("De batente", "Hinged"), sliding: L("De correr", "Sliding"), pocket: L("De correr embutida", "Pocket (into the wall)") }[t]}</option>`).join("")}</select>
+          <label class="f">${o.style === "pocket" ? L("Lado de referência", "Seen from") : o.style === "sliding" ? L("Corre do lado de", "Runs on the side of") : L("Abre para", "Opens into")}</label><select id="pSd">${["+", "-"].map((v) => `<option value="${v}" ${(o.side || "+") === v ? "selected" : ""}>${esc(sideName(f, o, v))}</option>`).join("")}</select>
+          <label class="f">${o.style ? L("Abre para a (vista desse lado)", "Slides to the (seen from that side)") : L("Dobradiças à (vista desse lado)", "Hinges on the (seen from that side)")}</label><select id="pHg"><option value="L" ${hingeLR(o) === "L" ? "selected" : ""}>${L("Esquerda", "Left")}</option><option value="R" ${hingeLR(o) === "R" ? "selected" : ""}>${L("Direita", "Right")}</option></select>` : ""}
         <div class="row"><button class="btn small" id="pDel">${L("Apagar", "Delete")}</button></div>`;
     } else if (sel?.type === "item") {
       const it = items().find((x) => x.id === sel.id);
@@ -322,7 +345,10 @@ export function openEditor(ctx, opts = {}) {
     }
     if (sel?.type === "opening") {
       const o = f.openings.find((x) => x.id === sel.id), w = f.walls.find((x) => x.id === o.wall);
-      on("#pY", "change", () => { o.type = el2.querySelector("#pY").value; commit(); draw(); });
+      on("#pY", "change", () => { o.type = el2.querySelector("#pY").value; commit(); draw(); renderProps(); });
+      on("#pSt", "change", () => { const v = el2.querySelector("#pSt").value; if (v === "swing") delete o.style; else o.style = v; commit(); draw(); renderProps(); });
+      on("#pSd", "change", () => { const lr = hingeLR(o); o.side = el2.querySelector("#pSd").value; setHingeLR(o, lr); commit(); draw(); });
+      on("#pHg", "change", () => { setHingeLR(o, el2.querySelector("#pHg").value); commit(); draw(); });
       for (const [id, k] of [["#pW", "width"], ["#pH", "height"], ["#pS", "sill"], ["#pO", "offset"]]) on(id, "change", () => { o[k] = Math.max(0, numv(id)); o.offset = Math.min(o.offset, Math.max(0, wallLength(w) - o.width)); commit(); draw(); renderProps(); });
     }
     if (sel?.type === "item") {
