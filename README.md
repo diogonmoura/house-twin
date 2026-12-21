@@ -125,6 +125,8 @@ A single versioned JSON document (`schema: "house-twin/profile"`, `version: 1`).
 }
 ```
 
+Opening `type` is `door`, `sliding`, `window`, `garage` or `opening`. Hinged doors take optional `"swing": "in" | "out"` (towards the inside of the floor outline; on interior walls "in" is the left of the wall direction) and `"hinge": "left" | "right"` (seen from the side the door opens to).
+
 Around the house, `site.features` takes `sunken` (cuts the lawn, adds retaining walls), `paving`, `ramp` (a path with a width and start/end heights), `wall` and `gate` (optionally with a Home Assistant `cover.*` entity):
 
 ```jsonc

@@ -93,3 +93,37 @@ test("sliding doors: valid opening type, cut out of the wall and built as two gl
   assert.equal(glass, 2, "two glazed panels");
   assert.equal(frames, 8, "four frame bars per panel");
 });
+
+test("door handing: swing in/out and hinge left/right resolve to a side and a hinge end", async () => {
+  const { doorHandling, validate } = await import("../web/profile/profile.js");
+  const floor = { outline: [[0, 0], [10, 0], [10, 10], [0, 10]] };
+  const south = { id: "s", a: [0, 10], b: [10, 10] }; // exterior wall, inside is above it (y < 10)
+  const inward = doorHandling(floor, south, { swing: "in", hinge: "left" });
+  const outward = doorHandling(floor, south, { swing: "out", hinge: "left" });
+  assert.equal(inward.sigma, -outward.sigma, "in and out are opposite sides");
+  assert.equal(inward.swing, "in"); assert.equal(outward.swing, "out");
+  const l = doorHandling(floor, south, { swing: "in", hinge: "left" }), r = doorHandling(floor, south, { swing: "in", hinge: "right" });
+  assert.notEqual(l.hingeAtStart, r.hingeAtStart, "left and right put the hinge at opposite ends");
+  const same = doorHandling(floor, south, { swing: "out", hinge: "left" });
+  assert.notEqual(same.hingeAtStart, l.hingeAtStart, "same hand seen from the other side flips the end");
+  const old = doorHandling(floor, south, {});
+  assert.equal(old.sigma, 1); assert.equal(old.hingeAtStart, true, "no fields = how doors drew before");
+  assert.deepEqual(doorHandling(floor, south, { swing: old.swing, hinge: old.hinge }).sigma, old.sigma, "reported handing round-trips");
+  const p = { schema: "house-twin/profile", version: 1, name: "t", location: { lat: 41, lon: -8, timezone: "Europe/Lisbon", bearing_deg: 90 }, floors: [{ id: "f", name: "f", elevation: 0, height: 2.7, outline: floor.outline, walls: [{ id: "s", a: [0, 10], b: [10, 10] }], rooms: [], openings: [{ id: "o", wall: "s", type: "door", offset: 1, width: 0.9, height: 2.1, swing: "sideways" }] }] };
+  assert.equal(validate(p).ok, false);
+  p.floors[0].openings[0].swing = "in";
+  assert.equal(validate(p).ok, true);
+});
+
+test("door hinge hand matches a person standing on the side it opens to", async () => {
+  const { doorHandling } = await import("../web/profile/profile.js");
+  const floor = { outline: [[0, 0], [10, 0], [10, 10], [0, 10]] };
+  const south = { a: [0, 10], b: [10, 10] }; // inside is north (y < 10); facing the wall from inside you look +y, your left is +x
+  assert.equal(doorHandling(floor, south, { swing: "in", hinge: "left" }).hingeAtStart, false, "left hinge is at the east end");
+  assert.equal(doorHandling(floor, south, { swing: "in", hinge: "right" }).hingeAtStart, true);
+  assert.equal(doorHandling(floor, south, { swing: "out", hinge: "left" }).hingeAtStart, true, "from outside you look -y, your left is -x");
+  for (const swing of ["in", "out"]) for (const hinge of ["left", "right"]) {
+    const h = doorHandling(floor, south, { swing, hinge });
+    assert.deepEqual([h.swing, h.hinge], [swing, hinge], "reported labels round-trip");
+  }
+});

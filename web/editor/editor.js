@@ -1,6 +1,6 @@
 // 2D plan editor: walls, rooms, doors and windows, floors, roof, plan underlay, item placement.
 // Works on a copy of the profile; nothing is stored until "Save".
-import { validate, uid, wallLength, OPENING_TYPES, ROOF_TYPES } from "../profile/profile.js";
+import { validate, uid, wallLength, doorHandling, OPENING_TYPES, ROOF_TYPES } from "../profile/profile.js";
 import { getLang } from "../i18n.js";
 import { cleanImage } from "../api.js";
 import { furnitureSize } from "../engine/furniture.js";
@@ -61,6 +61,14 @@ export function openEditor(ctx, opts = {}) {
     ["delete", "🗑", L("Apagar", "Delete")],
     ["calibrate", "📏", L("Escala da planta do piso", "Floor plan scale")],
   ];
+  // Door handing: which side it opens to and where the hinge is, seen from the side it opens towards.
+  function doorProps(o) {
+    const w = floor().walls.find((x) => x.id === o.wall); if (!w) return "";
+    const hd = doorHandling(floor(), w, o);
+    const opt = (v, t, cur) => `<option value="${v}" ${v === cur ? "selected" : ""}>${t}</option>`;
+    return `<label class="f">${L("Abre para", "Opens")}</label><select id="pSwing">${opt("in", L("dentro", "inwards"), hd.swing)}${opt("out", L("fora", "outwards"), hd.swing)}</select>
+        <label class="f">${L("Dobradiças (vistas do lado para onde abre)", "Hinges (seen from the side it opens to)")}</label><select id="pHinge">${opt("left", L("esquerda", "left"), hd.hinge)}${opt("right", L("direita", "right"), hd.hinge)}</select>`;
+  }
   function renderTools() {
     const el = $("#edTools");
     el.innerHTML = `<div class="kicker">${L("Ferramentas", "Tools")}</div>` + TOOLS.map(([id, ic, label]) => `<button class="chip tool${tool === id ? " on" : ""}" data-tool="${id}">${ic} ${esc(label)}</button>`).join("") +
@@ -227,10 +235,12 @@ export function openEditor(ctx, opts = {}) {
           el("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: "rgba(0,0,0,.55)", "stroke-width": px * 1.4, "pointer-events": "none" }, svg);
         }
       }
-      if (o.type === "door") { // swing arc
-        const nx = -uy, ny = ux, r = o.width;
-        el("path", { d: `M ${p0[0] + nx * r} ${p0[1] + ny * r} A ${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}`, fill: "none", stroke: "rgba(196,138,92,.6)", "stroke-width": px * 1.2, "pointer-events": "none" }, svg);
-        el("line", { x1: p0[0], y1: p0[1], x2: p0[0] + nx * r, y2: p0[1] + ny * r, stroke: "rgba(196,138,92,.8)", "stroke-width": px * 1.5, "pointer-events": "none" }, svg);
+      if (o.type === "door") { // swing arc, from the hinge to the closed end
+        const { sigma, hingeAtStart } = doorHandling(f, w, o), nx = -uy * sigma, ny = ux * sigma, r = o.width;
+        const H = hingeAtStart ? p0 : p1, C = hingeAtStart ? p1 : p0, T = [H[0] + nx * r, H[1] + ny * r];
+        const cross = nx * r * (C[1] - H[1]) - ny * r * (C[0] - H[0]);
+        el("path", { d: `M ${T[0]} ${T[1]} A ${r} ${r} 0 0 ${cross > 0 ? 1 : 0} ${C[0]} ${C[1]}`, fill: "none", stroke: "rgba(196,138,92,.6)", "stroke-width": px * 1.2, "pointer-events": "none" }, svg);
+        el("line", { x1: H[0], y1: H[1], x2: T[0], y2: T[1], stroke: "rgba(196,138,92,.8)", "stroke-width": px * 1.5, "pointer-events": "none" }, svg);
       }
     }
     // items from modules
@@ -296,6 +306,7 @@ export function openEditor(ctx, opts = {}) {
       const o = f.openings.find((x) => x.id === sel.id);
       h = `<div class="kicker">${L("Abertura", "Opening")}</div><label class="f">${L("Tipo", "Type")}</label><select id="pY">${OPENING_TYPES.map((t) => `<option ${t === o.type ? "selected" : ""}>${t}</option>`).join("")}</select>
         ${num("pW", L("Largura (m)", "Width (m)"), o.width)}${num("pH", L("Altura (m)", "Height (m)"), o.height)}${num("pS", L("Peitoril (m)", "Sill (m)"), o.sill || 0)}${num("pO", L("Distância ao início da parede (m)", "Offset from wall start (m)"), o.offset)}
+        ${o.type === "door" ? doorProps(o) : ""}
         <div class="row"><button class="btn small" id="pDel">${L("Apagar", "Delete")}</button></div>`;
     } else if (sel?.type === "item") {
       const it = items().find((x) => x.id === sel.id);
@@ -331,7 +342,9 @@ export function openEditor(ctx, opts = {}) {
     }
     if (sel?.type === "opening") {
       const o = f.openings.find((x) => x.id === sel.id), w = f.walls.find((x) => x.id === o.wall);
-      on("#pY", "change", () => { o.type = el2.querySelector("#pY").value; commit(); draw(); });
+      on("#pY", "change", () => { o.type = el2.querySelector("#pY").value; commit(); draw(); renderProps(); });
+      on("#pSwing", "change", () => { const hd = doorHandling(f, f.walls.find((x) => x.id === o.wall), o); o.hinge = hd.hinge; o.swing = el2.querySelector("#pSwing").value; commit(); draw(); renderProps(); });
+      on("#pHinge", "change", () => { const hd = doorHandling(f, f.walls.find((x) => x.id === o.wall), o); o.swing = hd.swing; o.hinge = el2.querySelector("#pHinge").value; commit(); draw(); renderProps(); });
       for (const [id, k] of [["#pW", "width"], ["#pH", "height"], ["#pS", "sill"], ["#pO", "offset"]]) on(id, "change", () => { o[k] = Math.max(0, numv(id)); o.offset = Math.min(o.offset, Math.max(0, wallLength(w) - o.width)); commit(); draw(); renderProps(); });
     }
     if (sel?.type === "item") {

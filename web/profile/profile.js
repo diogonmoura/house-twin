@@ -13,6 +13,36 @@ export const ROOF_TYPES = ["gable", "hip", "shed", "flat"];
 export const MODULE_IDS = ["plants", "wifi", "homeassistant", "solar", "cameras", "furniture"];
 export const SITE_FEATURES = ["sunken", "paving", "ramp", "wall", "gate"];
 
+export const DOOR_HINGES = ["left", "right"];
+export const DOOR_SWINGS = ["in", "out"];
+
+function inPoly([x, y], poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+
+/**
+ * How a hinged door opens. `swing` is "in" (towards the inside of the floor outline) or "out"; on an interior wall,
+ * where both sides are inside, "in" is the side to the left of the wall direction a→b. `hinge` is "left" or "right"
+ * as seen from the side the door opens towards. Without the fields a door hinges at the wall start and swings to the
+ * left of a→b (how doors drew before these fields existed).
+ * Returns { sigma: +1|-1 (side of the wall normal (-uy, ux) the leaf opens to), hingeAtStart, swing, hinge }.
+ */
+export function doorHandling(floor, wall, o) {
+  const dx = wall.b[0] - wall.a[0], dy = wall.b[1] - wall.a[1], L = Math.hypot(dx, dy) || 1;
+  const nx = -dy / L, ny = dx / L, mx = (wall.a[0] + wall.b[0]) / 2, my = (wall.a[1] + wall.b[1]) / 2;
+  const out = Array.isArray(floor?.outline) && floor.outline.length >= 3 ? floor.outline : null;
+  const inPos = out ? inPoly([mx + nx * 0.4, my + ny * 0.4], out) : true, inNeg = out ? inPoly([mx - nx * 0.4, my - ny * 0.4], out) : false;
+  const sIn = inPos || !inNeg ? 1 : -1;
+  const sigma = o.swing === "in" ? sIn : o.swing === "out" ? -sIn : 1;
+  const hingeAtStart = o.hinge === "left" ? sigma === 1 : o.hinge === "right" ? sigma === -1 : true;
+  return { sigma, hingeAtStart, swing: sigma === sIn ? "in" : "out", hinge: hingeAtStart === (sigma === 1) ? "left" : "right" };
+}
+
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const isPt = (p) => Array.isArray(p) && p.length === 2 && isNum(p[0]) && isNum(p[1]);
 const isStr = (v) => typeof v === "string";
@@ -117,6 +147,8 @@ export function validate(profile) {
       if (!(isNum(o.offset) && o.offset >= 0)) err(`${op}.offset`, "≥ 0 m from wall start");
       if (!(isNum(o.width) && o.width > 0.2 && o.width < 12)) err(`${op}.width`, "0.2..12 m");
       if (!(isNum(o.height) && o.height > 0.2 && o.height < 8)) err(`${op}.height`, "0.2..8 m");
+      if (o.hinge !== undefined && !DOOR_HINGES.includes(o.hinge)) err(`${op}.hinge`, DOOR_HINGES.join(" | "));
+      if (o.swing !== undefined && !DOOR_SWINGS.includes(o.swing)) err(`${op}.swing`, DOOR_SWINGS.join(" | "));
       if (o.sill !== undefined && !(isNum(o.sill) && o.sill >= 0)) err(`${op}.sill`, "≥ 0");
       const w = (f.walls || []).find((x) => x.id === o.wall);
       if (w && isPt(w.a) && isPt(w.b) && isNum(o.offset) && isNum(o.width)) {

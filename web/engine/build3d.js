@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { groundHoles, planeWithHoles } from "./site.js";
 import { compassToPlan } from "./sun.js";
+import { doorHandling } from "../profile/profile.js";
 
 export const COLORS = {
   wall: 0xe9e6df, wallExt: 0xd9d3c7, slab: 0xb8b2a6, glass: 0x9fe6ff, door: 0x6b4b36, garage: 0x8c939b,
@@ -340,7 +341,7 @@ export function buildHouse(profile, opts = {}) {
           } else if (o.type === "sliding") {
             for (const m of slidingPanels(w, o, e, t, M)) structure.add(m);
           } else if (o.type === "door") {
-            structure.add(leafAjar(w, o, e, M.door, half ? Math.min(o.height, disp.cut) : o.height));
+            structure.add(leafAjar(w, o, e, M.door, f, half ? Math.min(o.height, disp.cut) : o.height));
           } else if (o.type === "garage") {
             addWallBox(structure, w, { s0: o.offset + 0.02, s1: o.offset + o.width - 0.02, y0: 0, y1: o.height }, e, 0.06, 0, 0, M.garage, { kind: "garage", openingId: o.id }, occluders);
           }
@@ -446,12 +447,15 @@ function slidingPanels(w, o, e, t, M) {
   return out;
 }
 
-function leafAjar(w, o, e, mat, height = o.height) {
+function leafAjar(w, o, e, mat, floor, height = o.height) {
   const f = wallFrame(w);
-  const hingeX = w.a[0] + f.ux * o.offset, hingeZ = w.a[1] + f.uy * o.offset;
+  const { sigma, hingeAtStart } = doorHandling(floor, w, o);
+  const hs = hingeAtStart ? o.offset : o.offset + o.width;
+  const hingeX = w.a[0] + f.ux * hs, hingeZ = w.a[1] + f.uy * hs;
   const g = new THREE.Group();
   g.position.set(hingeX, e, hingeZ);
-  g.rotation.y = -f.angle - 0.9; // 0.9 rad ajar
+  // leaf direction as a plan angle: from the hinge along the wall, opened 0.9 rad towards side sigma
+  g.rotation.y = -(hingeAtStart ? f.angle + sigma * 0.9 : f.angle + Math.PI - sigma * 0.9);
   const leaf = new THREE.Mesh(new THREE.BoxGeometry(o.width - 0.04, height - 0.02, 0.045), mat);
   leaf.position.set((o.width - 0.04) / 2 + 0.02, (height - 0.02) / 2, 0);
   leaf.castShadow = true;
