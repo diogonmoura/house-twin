@@ -15,7 +15,7 @@ test("demo mode serves the demo profile and refuses writes", async () => {
   const c = await (await handleApi(req("/api/config"), env, deps(s))).json();
   assert.equal(c.mode, "demo");
   assert.deepEqual(c.secrets, {});
-  assert.equal((await (await handleApi(req("/api/profile"), env, deps(s))).json()).name, "Casa Exemplo");
+  assert.equal((await (await handleApi(req("/api/profile"), env, deps(s))).json()).name, "Piso 4, T2+1");
   assert.equal((await handleApi(req("/api/profile", { method: "PUT", body: "{}" }), env, deps(s))).status, 403);
   assert.equal((await handleApi(post("/api/setup/claim", { code: "x", password: "y" }), env, deps(s))).status, 403);
 });
@@ -41,7 +41,7 @@ test("setup claim, login, save profile, state", async () => {
   const bad = structuredClone(p); bad.floors = [];
   assert.equal((await put(JSON.stringify(bad))).status, 400);
   assert.equal((await put(JSON.stringify(p))).status, 200);
-  assert.equal((await (await handleApi(req("/api/profile", { headers: { cookie } }), env, deps(s))).json()).name, "Casa Exemplo");
+  assert.equal((await (await handleApi(req("/api/profile", { headers: { cookie } }), env, deps(s))).json()).name, "Piso 4, T2+1");
   // state
   const st = await handleApi(req("/api/state/plants", { method: "PUT", headers: { cookie }, body: JSON.stringify({ waterings: { a: "2026-01-01" } }) }), env, deps(s));
   assert.equal(st.status, 200);

@@ -1,1537 +1,1224 @@
 {
-  "schema": "house-twin/profile",
-  "version": 1,
-  "name": "Casa Exemplo",
-  "demo": true,
-  "locale": "pt-PT",
-  "location": {
-    "lat": 40.2058,
-    "lon": -8.4205,
-    "timezone": "Europe/Lisbon",
-    "bearing_deg": 100
+ "schema": "house-twin/profile",
+ "version": 1,
+ "name": "Piso 4, T2+1",
+ "locale": "pt-PT",
+ "location": {
+  "lat": 41.16,
+  "lon": -8.61,
+  "timezone": "Europe/Lisbon",
+  "bearing_deg": 181
+ },
+ "site": {
+  "terrain": {
+   "type": "flat",
+   "grade_pct": 0,
+   "direction_deg": 0
   },
-  "site": {
-    "terrain": {
-      "type": "flat",
-      "grade_pct": 0,
-      "direction_deg": 0
-    },
-    "aerial": {
-      "asset": "aerial",
-      "source": "upload",
-      "origin": [
-        -8,
-        -7
-      ],
-      "m_per_px": 0.05,
-      "attribution": "Illustration, not a real place"
-    },
-    "garden": [
-      [
-        -6,
-        -5
-      ],
-      [
-        23,
-        -5
-      ],
-      [
-        23,
-        16
-      ],
-      [
-        -6,
-        16
-      ]
+  "aerial": null,
+  "features": [
+   {
+    "id": "varanda_e",
+    "type": "paving",
+    "label": "Varanda nascente (9.7 m²)",
+    "polygon": [
+     [
+      0.18,
+      -1.09
+     ],
+     [
+      9.94,
+      -1.09
+     ],
+     [
+      9.94,
+      0.0
+     ],
+     [
+      0.18,
+      0.0
+     ]
     ],
-    "features": [
-      {
-        "id": "wallW",
-        "type": "wall",
-        "a": [
-          -6,
-          16
-        ],
-        "b": [
-          12.3,
-          16
-        ],
-        "y": 0,
-        "height": 1.4,
-        "thickness": 0.2
-      },
-      {
-        "id": "wallE",
-        "type": "wall",
-        "a": [
-          16,
-          16
-        ],
-        "b": [
-          23,
-          16
-        ],
-        "y": 0,
-        "height": 1.4,
-        "thickness": 0.2
-      },
-      {
-        "id": "gate",
-        "type": "gate",
-        "label": "Portão da rua",
-        "a": [
-          12.3,
-          16
-        ],
-        "b": [
-          16,
-          16
-        ],
-        "y": 0,
-        "height": 1.5,
-        "style": "sliding",
-        "entity_id": "cover.demo_street_gate"
-      }
+    "y": 0
+   },
+   {
+    "id": "varanda_w",
+    "type": "paving",
+    "label": "Varanda poente (5.9 m²)",
+    "polygon": [
+     [
+      0.04,
+      14.86
+     ],
+     [
+      6.92,
+      14.86
+     ],
+     [
+      6.92,
+      15.8
+     ],
+     [
+      0.04,
+      15.8
+     ]
+    ],
+    "y": 0
+   },
+   {
+    "id": "rail_e",
+    "type": "wall",
+    "a": [
+     0.18,
+     -1.09
+    ],
+    "b": [
+     9.94,
+     -1.09
+    ],
+    "y": 0,
+    "height": 1.0,
+    "thickness": 0.05
+   },
+   {
+    "id": "rail_e_n",
+    "type": "wall",
+    "a": [
+     0.18,
+     -1.09
+    ],
+    "b": [
+     0.18,
+     0.0
+    ],
+    "y": 0,
+    "height": 1.0,
+    "thickness": 0.05
+   },
+   {
+    "id": "rail_e_s",
+    "type": "wall",
+    "a": [
+     9.94,
+     -1.09
+    ],
+    "b": [
+     9.94,
+     0.0
+    ],
+    "y": 0,
+    "height": 1.0,
+    "thickness": 0.05
+   },
+   {
+    "id": "rail_w",
+    "type": "wall",
+    "a": [
+     0.04,
+     15.8
+    ],
+    "b": [
+     6.92,
+     15.8
+    ],
+    "y": 0,
+    "height": 1.0,
+    "thickness": 0.05
+   },
+   {
+    "id": "rail_w_s",
+    "type": "wall",
+    "a": [
+     6.92,
+     14.86
+    ],
+    "b": [
+     6.92,
+     15.8
+    ],
+    "y": 0,
+    "height": 1.0,
+    "thickness": 0.05
+   },
+   {
+    "id": "common_core",
+    "type": "wall",
+    "label": "Átrio comum (sem sol direto)",
+    "a": [
+     7.9,
+     3.84
+    ],
+    "b": [
+     7.9,
+     14.86
+    ],
+    "y": 0,
+    "height": 3.0,
+    "thickness": 0.2
+   }
+  ]
+ },
+ "floors": [
+  {
+   "id": "f4",
+   "name": "Piso 4",
+   "elevation": 0,
+   "height": 2.75,
+   "slab": 0.25,
+   "outline": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     10.48,
+     0.0
+    ],
+    [
+     10.48,
+     3.84
+    ],
+    [
+     6.93,
+     3.84
+    ],
+    [
+     6.93,
+     14.86
+    ],
+    [
+     0.0,
+     14.86
     ]
-  },
-  "floors": [
+   ],
+   "walls": [
     {
-      "id": "f0",
-      "name": "Piso 0",
-      "elevation": 0,
-      "height": 2.8,
-      "slab": 0.25,
-      "outline": [
-        [
-          0,
-          0
-        ],
-        [
-          12,
-          0
-        ],
-        [
-          12,
-          3
-        ],
-        [
-          17,
-          3
-        ],
-        [
-          17,
-          9
-        ],
-        [
-          0,
-          9
-        ]
-      ],
-      "walls": [
-        {
-          "id": "w1",
-          "a": [
-            0,
-            0
-          ],
-          "b": [
-            12,
-            0
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "w2",
-          "a": [
-            12,
-            0
-          ],
-          "b": [
-            12,
-            3
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "w3",
-          "a": [
-            12,
-            3
-          ],
-          "b": [
-            17,
-            3
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "w4",
-          "a": [
-            17,
-            3
-          ],
-          "b": [
-            17,
-            9
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "w5a",
-          "a": [
-            17,
-            9
-          ],
-          "b": [
-            12,
-            9
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "w5b",
-          "a": [
-            12,
-            9
-          ],
-          "b": [
-            0,
-            9
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "w6",
-          "a": [
-            0,
-            9
-          ],
-          "b": [
-            0,
-            0
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "i1",
-          "a": [
-            12,
-            3
-          ],
-          "b": [
-            12,
-            9
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "i2",
-          "a": [
-            0,
-            3.5
-          ],
-          "b": [
-            12,
-            3.5
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "i3",
-          "a": [
-            4,
-            0
-          ],
-          "b": [
-            4,
-            3.5
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "i4",
-          "a": [
-            8,
-            0
-          ],
-          "b": [
-            8,
-            3.5
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "i5",
-          "a": [
-            10,
-            0
-          ],
-          "b": [
-            10,
-            3.5
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "i6",
-          "a": [
-            7,
-            3.5
-          ],
-          "b": [
-            7,
-            9
-          ],
-          "thickness": 0.12
-        }
-      ],
-      "rooms": [
-        {
-          "id": "office",
-          "name": "Escritório",
-          "type": "office",
-          "polygon": [
-            [
-              0,
-              0
-            ],
-            [
-              4,
-              0
-            ],
-            [
-              4,
-              3.5
-            ],
-            [
-              0,
-              3.5
-            ]
-          ]
-        },
-        {
-          "id": "hall",
-          "name": "Entrada",
-          "type": "hall",
-          "polygon": [
-            [
-              4,
-              0
-            ],
-            [
-              8,
-              0
-            ],
-            [
-              8,
-              3.5
-            ],
-            [
-              4,
-              3.5
-            ]
-          ]
-        },
-        {
-          "id": "wc",
-          "name": "WC",
-          "type": "bathroom",
-          "polygon": [
-            [
-              8,
-              0
-            ],
-            [
-              10,
-              0
-            ],
-            [
-              10,
-              3.5
-            ],
-            [
-              8,
-              3.5
-            ]
-          ]
-        },
-        {
-          "id": "stairs",
-          "name": "Escadas",
-          "type": "stairs",
-          "polygon": [
-            [
-              10,
-              0
-            ],
-            [
-              12,
-              0
-            ],
-            [
-              12,
-              3.5
-            ],
-            [
-              10,
-              3.5
-            ]
-          ]
-        },
-        {
-          "id": "living",
-          "name": "Sala",
-          "type": "living",
-          "polygon": [
-            [
-              0,
-              3.5
-            ],
-            [
-              7,
-              3.5
-            ],
-            [
-              7,
-              9
-            ],
-            [
-              0,
-              9
-            ]
-          ]
-        },
-        {
-          "id": "kitchen",
-          "name": "Cozinha",
-          "type": "kitchen",
-          "polygon": [
-            [
-              7,
-              3.5
-            ],
-            [
-              12,
-              3.5
-            ],
-            [
-              12,
-              9
-            ],
-            [
-              7,
-              9
-            ]
-          ]
-        },
-        {
-          "id": "garage",
-          "name": "Garagem",
-          "type": "garage",
-          "polygon": [
-            [
-              12,
-              3
-            ],
-            [
-              17,
-              3
-            ],
-            [
-              17,
-              9
-            ],
-            [
-              12,
-              9
-            ]
-          ]
-        }
-      ],
-      "openings": [
-        {
-          "id": "o1",
-          "wall": "w1",
-          "type": "window",
-          "offset": 1.2,
-          "width": 1.4,
-          "height": 1.2,
-          "sill": 0.9
-        },
-        {
-          "id": "o2",
-          "wall": "w1",
-          "type": "door",
-          "offset": 5.5,
-          "width": 1,
-          "height": 2.2,
-          "sill": 0
-        },
-        {
-          "id": "o3",
-          "wall": "w1",
-          "type": "window",
-          "offset": 8.6,
-          "width": 0.6,
-          "height": 0.6,
-          "sill": 1.5
-        },
-        {
-          "id": "o4",
-          "wall": "w2",
-          "type": "window",
-          "offset": 0.8,
-          "width": 1.2,
-          "height": 1.2,
-          "sill": 1
-        },
-        {
-          "id": "o5",
-          "wall": "w4",
-          "type": "window",
-          "offset": 2,
-          "width": 1.2,
-          "height": 0.6,
-          "sill": 1.4
-        },
-        {
-          "id": "o6",
-          "wall": "w5a",
-          "type": "garage",
-          "offset": 0.6,
-          "width": 3,
-          "height": 2.3,
-          "sill": 0
-        },
-        {
-          "id": "o7",
-          "wall": "w5b",
-          "type": "window",
-          "offset": 1.5,
-          "width": 2,
-          "height": 1.3,
-          "sill": 0.9
-        },
-        {
-          "id": "o8",
-          "wall": "w5b",
-          "type": "door",
-          "offset": 6,
-          "width": 3.2,
-          "height": 2.3,
-          "sill": 0
-        },
-        {
-          "id": "o9",
-          "wall": "w5b",
-          "type": "window",
-          "offset": 9.5,
-          "width": 1.6,
-          "height": 1.4,
-          "sill": 0.6
-        },
-        {
-          "id": "o10",
-          "wall": "w6",
-          "type": "window",
-          "offset": 1.5,
-          "width": 1.5,
-          "height": 1.3,
-          "sill": 0.9
-        },
-        {
-          "id": "o11",
-          "wall": "i2",
-          "type": "door",
-          "offset": 2.5,
-          "width": 0.9,
-          "height": 2.1,
-          "sill": 0
-        },
-        {
-          "id": "o12",
-          "wall": "i2",
-          "type": "opening",
-          "offset": 5,
-          "width": 1.6,
-          "height": 2.3,
-          "sill": 0
-        },
-        {
-          "id": "o13",
-          "wall": "i2",
-          "type": "door",
-          "offset": 8.5,
-          "width": 0.8,
-          "height": 2.1,
-          "sill": 0
-        },
-        {
-          "id": "o14",
-          "wall": "i2",
-          "type": "opening",
-          "offset": 10.5,
-          "width": 1,
-          "height": 2.3,
-          "sill": 0
-        },
-        {
-          "id": "o15",
-          "wall": "i6",
-          "type": "opening",
-          "offset": 1.5,
-          "width": 2.6,
-          "height": 2.3,
-          "sill": 0
-        },
-        {
-          "id": "o16",
-          "wall": "i1",
-          "type": "door",
-          "offset": 1,
-          "width": 0.9,
-          "height": 2.1,
-          "sill": 0
-        }
-      ],
-      "plan": null,
-      "model": null
+     "id": "w_east_facade",
+     "a": [
+      0.0,
+      0.13
+     ],
+     "b": [
+      10.48,
+      0.13
+     ],
+     "thickness": 0.27,
+     "exterior": true
     },
     {
-      "id": "f1",
-      "name": "Piso 1",
-      "elevation": 3.05,
-      "height": 2.6,
-      "slab": 0.25,
-      "outline": [
-        [
-          0,
-          0
-        ],
-        [
-          12,
-          0
-        ],
-        [
-          12,
-          9
-        ],
-        [
-          0,
-          9
-        ]
-      ],
-      "walls": [
-        {
-          "id": "e1",
-          "a": [
-            0,
-            0
-          ],
-          "b": [
-            12,
-            0
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "e2",
-          "a": [
-            12,
-            0
-          ],
-          "b": [
-            12,
-            9
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "e3",
-          "a": [
-            12,
-            9
-          ],
-          "b": [
-            0,
-            9
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "e4",
-          "a": [
-            0,
-            9
-          ],
-          "b": [
-            0,
-            0
-          ],
-          "thickness": 0.3
-        },
-        {
-          "id": "j1",
-          "a": [
-            0,
-            4.2
-          ],
-          "b": [
-            12,
-            4.2
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "j2",
-          "a": [
-            4.5,
-            0
-          ],
-          "b": [
-            4.5,
-            4.2
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "j3",
-          "a": [
-            8,
-            0
-          ],
-          "b": [
-            8,
-            3
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "j4",
-          "a": [
-            4.5,
-            3
-          ],
-          "b": [
-            8,
-            3
-          ],
-          "thickness": 0.12
-        },
-        {
-          "id": "j5",
-          "a": [
-            6,
-            4.2
-          ],
-          "b": [
-            6,
-            9
-          ],
-          "thickness": 0.12
-        }
-      ],
-      "rooms": [
-        {
-          "id": "bed1",
-          "name": "Quarto 1",
-          "type": "bedroom",
-          "polygon": [
-            [
-              0,
-              0
-            ],
-            [
-              4.5,
-              0
-            ],
-            [
-              4.5,
-              4.2
-            ],
-            [
-              0,
-              4.2
-            ]
-          ]
-        },
-        {
-          "id": "bath",
-          "name": "Casa de banho",
-          "type": "bathroom",
-          "polygon": [
-            [
-              4.5,
-              0
-            ],
-            [
-              8,
-              0
-            ],
-            [
-              8,
-              3
-            ],
-            [
-              4.5,
-              3
-            ]
-          ]
-        },
-        {
-          "id": "hallway",
-          "name": "Corredor",
-          "type": "hall",
-          "polygon": [
-            [
-              4.5,
-              3
-            ],
-            [
-              8,
-              3
-            ],
-            [
-              8,
-              4.2
-            ],
-            [
-              4.5,
-              4.2
-            ]
-          ]
-        },
-        {
-          "id": "landing",
-          "name": "Patamar",
-          "type": "stairs",
-          "polygon": [
-            [
-              8,
-              0
-            ],
-            [
-              12,
-              0
-            ],
-            [
-              12,
-              4.2
-            ],
-            [
-              8,
-              4.2
-            ]
-          ]
-        },
-        {
-          "id": "master",
-          "name": "Suite",
-          "type": "bedroom",
-          "polygon": [
-            [
-              0,
-              4.2
-            ],
-            [
-              6,
-              4.2
-            ],
-            [
-              6,
-              9
-            ],
-            [
-              0,
-              9
-            ]
-          ]
-        },
-        {
-          "id": "bed2",
-          "name": "Quarto 2",
-          "type": "bedroom",
-          "polygon": [
-            [
-              6,
-              4.2
-            ],
-            [
-              12,
-              4.2
-            ],
-            [
-              12,
-              9
-            ],
-            [
-              6,
-              9
-            ]
-          ]
-        }
-      ],
-      "openings": [
-        {
-          "id": "p1",
-          "wall": "e1",
-          "type": "window",
-          "offset": 1.5,
-          "width": 1.4,
-          "height": 1.2,
-          "sill": 0.9
-        },
-        {
-          "id": "p2",
-          "wall": "e1",
-          "type": "window",
-          "offset": 5.6,
-          "width": 0.8,
-          "height": 0.7,
-          "sill": 1.4
-        },
-        {
-          "id": "p3",
-          "wall": "e1",
-          "type": "window",
-          "offset": 9.5,
-          "width": 1.2,
-          "height": 1.2,
-          "sill": 0.9
-        },
-        {
-          "id": "p4",
-          "wall": "e3",
-          "type": "window",
-          "offset": 2,
-          "width": 2,
-          "height": 1.6,
-          "sill": 0.6
-        },
-        {
-          "id": "p5",
-          "wall": "e3",
-          "type": "door",
-          "offset": 7.5,
-          "width": 2.4,
-          "height": 2.2,
-          "sill": 0
-        },
-        {
-          "id": "p6",
-          "wall": "e4",
-          "type": "window",
-          "offset": 2,
-          "width": 1.2,
-          "height": 1.2,
-          "sill": 0.9
-        },
-        {
-          "id": "p7",
-          "wall": "e4",
-          "type": "window",
-          "offset": 6.5,
-          "width": 1,
-          "height": 1.2,
-          "sill": 0.9
-        },
-        {
-          "id": "p8",
-          "wall": "e2",
-          "type": "window",
-          "offset": 6,
-          "width": 1.2,
-          "height": 1.2,
-          "sill": 0.9
-        },
-        {
-          "id": "p9",
-          "wall": "j2",
-          "type": "door",
-          "offset": 3.2,
-          "width": 0.85,
-          "height": 2.1,
-          "sill": 0
-        },
-        {
-          "id": "p10",
-          "wall": "j4",
-          "type": "door",
-          "offset": 1.2,
-          "width": 0.8,
-          "height": 2.1,
-          "sill": 0
-        },
-        {
-          "id": "p11",
-          "wall": "j1",
-          "type": "door",
-          "offset": 4.8,
-          "width": 0.9,
-          "height": 2.1,
-          "sill": 0
-        },
-        {
-          "id": "p12",
-          "wall": "j1",
-          "type": "door",
-          "offset": 6.6,
-          "width": 0.9,
-          "height": 2.1,
-          "sill": 0
-        }
-      ],
-      "plan": null,
-      "model": null
+     "id": "w_wing_side",
+     "a": [
+      10.31,
+      0.13
+     ],
+     "b": [
+      10.31,
+      3.64
+     ],
+     "thickness": 0.33,
+     "exterior": true
+    },
+    {
+     "id": "w_wing_back",
+     "a": [
+      10.48,
+      3.64
+     ],
+     "b": [
+      6.76,
+      3.64
+     ],
+     "thickness": 0.39,
+     "exterior": true
+    },
+    {
+     "id": "w_common",
+     "a": [
+      6.76,
+      3.64
+     ],
+     "b": [
+      6.76,
+      14.73
+     ],
+     "thickness": 0.35
+    },
+    {
+     "id": "w_west_facade",
+     "a": [
+      6.93,
+      14.73
+     ],
+     "b": [
+      0.0,
+      14.73
+     ],
+     "thickness": 0.27,
+     "exterior": true
+    },
+    {
+     "id": "w_party",
+     "a": [
+      0.28,
+      14.86
+     ],
+     "b": [
+      0.28,
+      0.0
+     ],
+     "thickness": 0.56
+    },
+    {
+     "id": "w_bed1_hall",
+     "a": [
+      3.45,
+      0.27
+     ],
+     "b": [
+      3.45,
+      8.44
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_office_hall",
+     "a": [
+      3.5,
+      2.41
+     ],
+     "b": [
+      7.18,
+      2.41
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_office_bed2",
+     "a": [
+      7.18,
+      0.27
+     ],
+     "b": [
+      7.18,
+      2.41
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_bed2_door",
+     "a": [
+      4.72,
+      2.45
+     ],
+     "b": [
+      4.72,
+      3.48
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_bath2_hall",
+     "a": [
+      4.72,
+      3.48
+     ],
+     "b": [
+      4.72,
+      6.54
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_store_front",
+     "a": [
+      4.72,
+      3.51
+     ],
+     "b": [
+      6.54,
+      3.51
+     ],
+     "thickness": 0.08
+    },
+    {
+     "id": "w_store_bath2",
+     "a": [
+      4.72,
+      4.21
+     ],
+     "b": [
+      6.66,
+      4.21
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_bath2_entry",
+     "a": [
+      4.72,
+      6.52
+     ],
+     "b": [
+      6.66,
+      6.52
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_hall_entry",
+     "a": [
+      3.5,
+      6.58
+     ],
+     "b": [
+      4.72,
+      6.58
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_bed1_bath1",
+     "a": [
+      0.56,
+      5.68
+     ],
+     "b": [
+      3.45,
+      5.68
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_bath1_living",
+     "a": [
+      0.56,
+      7.71
+     ],
+     "b": [
+      3.45,
+      7.71
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_wardrobe_back",
+     "a": [
+      4.7,
+      8.96
+     ],
+     "b": [
+      6.76,
+      8.96
+     ],
+     "thickness": 0.1
+    },
+    {
+     "id": "w_wardrobe_side",
+     "a": [
+      4.7,
+      8.46
+     ],
+     "b": [
+      4.7,
+      9.61
+     ],
+     "thickness": 0.1
     }
-  ],
-  "roofs": [
+   ],
+   "rooms": [
     {
-      "id": "r1",
-      "floor": "f1",
-      "type": "gable",
-      "pitch_deg": 32,
-      "overhang": 0.45,
-      "ridge": "x",
-      "outline": [
-        [
-          0,
-          0
-        ],
-        [
-          12,
-          0
-        ],
-        [
-          12,
-          9
-        ],
-        [
-          0,
-          9
-        ]
+     "id": "bed1",
+     "name": "Quarto 1 (suite)",
+     "type": "bedroom",
+     "polygon": [
+      [
+       0.56,
+       0.27
+      ],
+      [
+       3.4,
+       0.27
+      ],
+      [
+       3.4,
+       5.63
+      ],
+      [
+       0.56,
+       5.63
       ]
+     ]
     },
     {
-      "id": "r2",
-      "floor": "f0",
-      "type": "flat",
-      "overhang": 0.2,
-      "outline": [
-        [
-          12,
-          3
-        ],
-        [
-          17,
-          3
-        ],
-        [
-          17,
-          9
-        ],
-        [
-          12,
-          9
-        ]
+     "id": "office",
+     "name": "Escritório",
+     "type": "office",
+     "polygon": [
+      [
+       3.5,
+       0.27
+      ],
+      [
+       7.13,
+       0.27
+      ],
+      [
+       7.13,
+       2.36
+      ],
+      [
+       3.5,
+       2.36
       ]
-    }
-  ],
-  "assets": [
+     ]
+    },
     {
-      "id": "aerial",
-      "kind": "aerial",
-      "path": "/demo/aerial.svg",
-      "mime": "image/svg+xml"
+     "id": "bed2",
+     "name": "Quarto 2",
+     "type": "bedroom",
+     "polygon": [
+      [
+       7.23,
+       0.27
+      ],
+      [
+       10.14,
+       0.27
+      ],
+      [
+       10.14,
+       3.45
+      ],
+      [
+       4.77,
+       3.45
+      ],
+      [
+       4.77,
+       2.46
+      ],
+      [
+       7.23,
+       2.46
+      ]
+     ]
+    },
+    {
+     "id": "hall",
+     "name": "Corredor",
+     "type": "hall",
+     "polygon": [
+      [
+       3.5,
+       2.46
+      ],
+      [
+       4.67,
+       2.46
+      ],
+      [
+       4.67,
+       6.53
+      ],
+      [
+       3.5,
+       6.53
+      ]
+     ]
+    },
+    {
+     "id": "store",
+     "name": "Arrumos",
+     "type": "storage",
+     "polygon": [
+      [
+       4.77,
+       3.56
+      ],
+      [
+       6.54,
+       3.56
+      ],
+      [
+       6.54,
+       4.16
+      ],
+      [
+       4.77,
+       4.16
+      ]
+     ]
+    },
+    {
+     "id": "bath2",
+     "name": "WC",
+     "type": "bathroom",
+     "polygon": [
+      [
+       4.77,
+       4.26
+      ],
+      [
+       6.54,
+       4.26
+      ],
+      [
+       6.54,
+       6.47
+      ],
+      [
+       4.77,
+       6.47
+      ]
+     ]
+    },
+    {
+     "id": "bath1",
+     "name": "WC suite",
+     "type": "bathroom",
+     "polygon": [
+      [
+       0.56,
+       5.73
+      ],
+      [
+       3.4,
+       5.73
+      ],
+      [
+       3.4,
+       7.66
+      ],
+      [
+       0.56,
+       7.66
+      ]
+     ]
+    },
+    {
+     "id": "entry",
+     "name": "Entrada",
+     "type": "hall",
+     "polygon": [
+      [
+       3.5,
+       6.63
+      ],
+      [
+       6.58,
+       6.63
+      ],
+      [
+       6.58,
+       8.91
+      ],
+      [
+       4.65,
+       8.91
+      ],
+      [
+       4.65,
+       8.46
+      ],
+      [
+       3.5,
+       8.46
+      ]
+     ]
+    },
+    {
+     "id": "living",
+     "name": "Sala",
+     "type": "living",
+     "polygon": [
+      [
+       0.56,
+       7.76
+      ],
+      [
+       3.4,
+       7.76
+      ],
+      [
+       3.4,
+       8.49
+      ],
+      [
+       4.65,
+       8.49
+      ],
+      [
+       4.65,
+       14.59
+      ],
+      [
+       0.56,
+       14.59
+      ]
+     ]
+    },
+    {
+     "id": "kitchen",
+     "name": "Cozinha",
+     "type": "kitchen",
+     "polygon": [
+      [
+       4.75,
+       9.01
+      ],
+      [
+       6.58,
+       9.01
+      ],
+      [
+       6.58,
+       14.59
+      ],
+      [
+       4.75,
+       14.59
+      ]
+     ]
     }
-  ],
-  "display": {
-    "walls": "half",
-    "wall_cut": 1.2
-  },
-  "modules": {
-    "plants": {
-      "enabled": true,
-      "items": [
-        {
-          "id": "pl1",
-          "name": "Monstera",
-          "species": "Monstera deliciosa",
-          "floor": "f0",
-          "pos": [
-            3.2,
-            8.2
-          ],
-          "light": "medium",
-          "water_every_days": 7,
-          "last_watered": -3
-        },
-        {
-          "id": "pl2",
-          "name": "Figueira-lira",
-          "species": "Ficus lyrata",
-          "floor": "f0",
-          "pos": [
-            1,
-            8.3
-          ],
-          "light": "high",
-          "water_every_days": 7,
-          "last_watered": -8
-        },
-        {
-          "id": "pl3",
-          "name": "Jiboia",
-          "species": "Epipremnum aureum",
-          "floor": "f0",
-          "pos": [
-            9.3,
-            0.6
-          ],
-          "light": "low",
-          "water_every_days": 10,
-          "last_watered": -2
-        },
-        {
-          "id": "pl4",
-          "name": "Manjericão",
-          "species": "Ocimum basilicum",
-          "floor": "f0",
-          "pos": [
-            9.6,
-            8.6
-          ],
-          "light": "high",
-          "water_every_days": 2,
-          "last_watered": -2
-        },
-        {
-          "id": "pl5",
-          "name": "Espada-de-são-jorge",
-          "species": "Dracaena trifasciata",
-          "floor": "f1",
-          "pos": [
-            0.6,
-            1
-          ],
-          "light": "low",
-          "water_every_days": 21,
-          "last_watered": -5
-        },
-        {
-          "id": "pl6",
-          "name": "Lírio-da-paz",
-          "species": "Spathiphyllum wallisii",
-          "floor": "f1",
-          "pos": [
-            11.3,
-            8.4
-          ],
-          "light": "medium",
-          "water_every_days": 6,
-          "last_watered": -6
-        },
-        {
-          "id": "pl7",
-          "name": "Oliveira",
-          "species": "Olea europaea",
-          "floor": "f0",
-          "pos": [
-            4.5,
-            13
-          ],
-          "outdoor": true,
-          "light": "high",
-          "water_every_days": 14,
-          "last_watered": -4
-        },
-        {
-          "id": "pl8",
-          "name": "Alfazema",
-          "species": "Lavandula angustifolia",
-          "floor": "f0",
-          "pos": [
-            9,
-            11.2
-          ],
-          "outdoor": true,
-          "light": "high",
-          "water_every_days": 10,
-          "last_watered": -12
-        }
-      ]
+   ],
+   "openings": [
+    {
+     "id": "o_bed1_win",
+     "wall": "w_east_facade",
+     "type": "window",
+     "offset": 0.94,
+     "width": 1.93,
+     "sill": 0.05,
+     "height": 2.15
     },
-    "wifi": {
-      "enabled": true,
-      "ssid": "DemoNet",
-      "model": {
-        "pl0_db": 40,
-        "n": 2.8,
-        "wall_db": 4,
-        "ext_wall_db": 9,
-        "floor_db": 15
-      },
-      "aps": [
-        {
-          "id": "ap1",
-          "label": "Router (entrada)",
-          "floor": "f0",
-          "pos": [
-            6,
-            2.6
-          ],
-          "band": "5",
-          "tx_dbm": 20
-        },
-        {
-          "id": "ap2",
-          "label": "Ponto de acesso (piso 1)",
-          "floor": "f1",
-          "pos": [
-            9.5,
-            6.5
-          ],
-          "band": "5",
-          "tx_dbm": 17
-        }
-      ],
-      "survey": [
-        {
-          "floor": "f0",
-          "pos": [
-            3,
-            6
-          ],
-          "rssi": -52
-        },
-        {
-          "floor": "f0",
-          "pos": [
-            14.5,
-            6
-          ],
-          "rssi": -71
-        },
-        {
-          "floor": "f1",
-          "pos": [
-            2,
-            2
-          ],
-          "rssi": -63
-        },
-        {
-          "floor": "f1",
-          "pos": [
-            3,
-            7
-          ],
-          "rssi": -58
-        }
-      ]
+    {
+     "id": "o_office_win",
+     "wall": "w_east_facade",
+     "type": "window",
+     "offset": 4.56,
+     "width": 1.02,
+     "sill": 0.05,
+     "height": 2.15
     },
-    "homeassistant": {
-      "enabled": true,
-      "entities": [
-        {
-          "id": "e1",
-          "entity_id": "sensor.demo_living_temperature",
-          "label": "Temperatura da sala",
-          "kind": "sensor",
-          "floor": "f0",
-          "pos": [
-            5.5,
-            5
-          ]
-        },
-        {
-          "id": "e2",
-          "entity_id": "light.demo_kitchen",
-          "label": "Luz da cozinha",
-          "kind": "light",
-          "floor": "f0",
-          "pos": [
-            9.5,
-            6
-          ]
-        },
-        {
-          "id": "e3",
-          "entity_id": "binary_sensor.demo_front_door",
-          "label": "Porta de entrada",
-          "kind": "binary_sensor",
-          "floor": "f0",
-          "pos": [
-            6,
-            0.4
-          ]
-        },
-        {
-          "id": "e4",
-          "entity_id": "sensor.demo_bedroom_humidity",
-          "label": "Humidade da suite",
-          "kind": "sensor",
-          "floor": "f1",
-          "pos": [
-            3,
-            6.5
-          ]
-        },
-        {
-          "id": "e5",
-          "entity_id": "switch.demo_garden_irrigation",
-          "label": "Rega do jardim",
-          "kind": "switch",
-          "floor": "f0",
-          "pos": [
-            16.5,
-            9.5
-          ]
-        },
-        {
-          "id": "e6",
-          "entity_id": "cover.demo_garage_door",
-          "label": "Porta da garagem",
-          "kind": "cover",
-          "floor": "f0",
-          "pos": [
-            14.1,
-            3.3
-          ]
-        }
-      ],
-      "mock_states": {
-        "sensor.demo_living_temperature": {
-          "state": "21.4",
-          "attributes": {
-            "unit_of_measurement": "°C"
-          }
-        },
-        "light.demo_kitchen": {
-          "state": "on",
-          "attributes": {}
-        },
-        "binary_sensor.demo_front_door": {
-          "state": "off",
-          "attributes": {
-            "device_class": "door"
-          }
-        },
-        "sensor.demo_bedroom_humidity": {
-          "state": "54",
-          "attributes": {
-            "unit_of_measurement": "%"
-          }
-        },
-        "switch.demo_garden_irrigation": {
-          "state": "off",
-          "attributes": {}
-        },
-        "cover.demo_garage_door": {
-          "state": "closed",
-          "attributes": {
-            "device_class": "garage"
-          }
-        },
-        "cover.demo_street_gate": {
-          "state": "closed",
-          "attributes": {
-            "device_class": "gate"
-          }
-        }
-      },
-      "mock_automations": [
-        {
-          "entity_id": "automation.ht_kitchen_dusk",
-          "id": "ht_kitchen_dusk",
-          "name": "Luz da cozinha ao anoitecer",
-          "state": "on",
-          "last_triggered": null,
-          "spec": {
-            "id": "ht_kitchen_dusk",
-            "alias": "Luz da cozinha ao anoitecer",
-            "trigger": {
-              "type": "sun",
-              "event": "sunset",
-              "offset_min": -15
-            },
-            "actions": [
-              {
-                "entity_id": "light.demo_kitchen",
-                "service": "turn_on"
-              }
-            ]
-          }
-        },
-        {
-          "entity_id": "automation.ht_irrigation",
-          "id": "ht_irrigation",
-          "name": "Rega às 7h",
-          "state": "off",
-          "last_triggered": null,
-          "spec": {
-            "id": "ht_irrigation",
-            "alias": "Rega às 7h",
-            "trigger": {
-              "type": "time",
-              "at": "07:00"
-            },
-            "actions": [
-              {
-                "entity_id": "switch.demo_garden_irrigation",
-                "service": "turn_on"
-              }
-            ]
-          }
-        },
-        {
-          "entity_id": "automation.away_mode",
-          "id": "away_mode",
-          "name": "Modo ausente (feita no Home Assistant)",
-          "state": "on",
-          "last_triggered": "2026-11-20T18:02:00Z",
-          "spec": null
-        }
-      ]
+    {
+     "id": "o_bed2_win",
+     "wall": "w_east_facade",
+     "type": "window",
+     "offset": 7.43,
+     "width": 1.92,
+     "sill": 0.05,
+     "height": 2.15
     },
-    "solar": {
-      "enabled": true,
-      "arrays": [
-        {
-          "id": "pv1",
-          "label": "Telhado sul",
-          "roof": "r1",
-          "face": "+y",
-          "kwp": 3.6,
-          "panels": 9,
-          "loss_pct": 14
-        }
-      ]
+    {
+     "id": "o_entrance",
+     "wall": "w_common",
+     "type": "door",
+     "offset": 3.12,
+     "width": 0.94,
+     "sill": 0,
+     "height": 2.1
     },
-    "furniture": {
-      "enabled": true,
-      "items": [
-        {
-          "id": "fu1",
-          "type": "sofa",
-          "floor": "f0",
-          "pos": [
-            3.6,
-            7.9
-          ],
-          "rot_deg": 180
-        },
-        {
-          "id": "fu2",
-          "type": "coffee",
-          "floor": "f0",
-          "pos": [
-            3.6,
-            6.6
-          ],
-          "rot_deg": 0
-        },
-        {
-          "id": "fu3",
-          "type": "tv",
-          "floor": "f0",
-          "pos": [
-            3.6,
-            3.85
-          ],
-          "rot_deg": 0
-        },
-        {
-          "id": "fu4",
-          "type": "table",
-          "floor": "f0",
-          "pos": [
-            9.6,
-            7.2
-          ],
-          "rot_deg": 0
-        },
-        {
-          "id": "fu5",
-          "type": "car",
-          "floor": "f0",
-          "pos": [
-            14.4,
-            6.2
-          ],
-          "rot_deg": 0
-        },
-        {
-          "id": "fu6",
-          "type": "desk",
-          "floor": "f0",
-          "pos": [
-            2,
-            0.5
-          ],
-          "rot_deg": 0
-        },
-        {
-          "id": "fu7",
-          "type": "bed_double",
-          "floor": "f1",
-          "pos": [
-            3,
-            7.9
-          ],
-          "rot_deg": 180
-        },
-        {
-          "id": "fu8",
-          "type": "bed_single",
-          "floor": "f1",
-          "pos": [
-            2.2,
-            1.2
-          ],
-          "rot_deg": 0
-        },
-        {
-          "id": "fu9",
-          "type": "bench",
-          "floor": "f0",
-          "pos": [
-            6,
-            12.5
-          ],
-          "rot_deg": 0
-        }
-      ],
-      "overrides": {}
+    {
+     "id": "o_kitchen_door",
+     "wall": "w_west_facade",
+     "type": "window",
+     "offset": 1.04,
+     "width": 1.02,
+     "sill": 0.05,
+     "height": 2.15
     },
-    "cameras": {
-      "enabled": true,
-      "items": [
-        {
-          "id": "cam1",
-          "label": "Entrada",
-          "floor": "f0",
-          "pos": [
-            7.2,
-            -0.25
-          ],
-          "height": 2.5,
-          "yaw_deg": -90,
-          "fov_deg": 100
-        },
-        {
-          "id": "cam2",
-          "label": "Jardim",
-          "floor": "f0",
-          "pos": [
-            16.8,
-            8.8
-          ],
-          "height": 2.6,
-          "yaw_deg": 160,
-          "fov_deg": 110
-        }
-      ]
+    {
+     "id": "o_living_slide",
+     "wall": "w_west_facade",
+     "type": "window",
+     "offset": 3.67,
+     "width": 2.53,
+     "sill": 0.05,
+     "height": 2.15
+    },
+    {
+     "id": "o_bed1_door",
+     "wall": "w_bed1_hall",
+     "type": "door",
+     "offset": 2.43,
+     "width": 0.94,
+     "sill": 0,
+     "height": 2.1
+    },
+    {
+     "id": "o_office_door",
+     "wall": "w_office_hall",
+     "type": "door",
+     "offset": 0.18,
+     "width": 0.9,
+     "sill": 0,
+     "height": 2.1
+    },
+    {
+     "id": "o_bed2_door",
+     "wall": "w_bed2_door",
+     "type": "door",
+     "offset": 0.12,
+     "width": 0.88,
+     "sill": 0,
+     "height": 2.1
+    },
+    {
+     "id": "o_bath2_door",
+     "wall": "w_bath2_hall",
+     "type": "door",
+     "offset": 0.84,
+     "width": 0.94,
+     "sill": 0,
+     "height": 2.1
+    },
+    {
+     "id": "o_store_door",
+     "wall": "w_store_front",
+     "type": "door",
+     "offset": 0.16,
+     "width": 1.1,
+     "sill": 0,
+     "height": 2.1
+    },
+    {
+     "id": "o_hall_door",
+     "wall": "w_hall_entry",
+     "type": "door",
+     "offset": 0.18,
+     "width": 0.9,
+     "sill": 0,
+     "height": 2.1
+    },
+    {
+     "id": "o_bath1_door",
+     "wall": "w_bed1_bath1",
+     "type": "door",
+     "offset": 0.98,
+     "width": 0.84,
+     "sill": 0,
+     "height": 2.1
     }
+   ],
+   "plan": null,
+   "model": null
   }
+ ],
+ "roofs": [
+  {
+   "id": "slab_above",
+   "floor": "f4",
+   "type": "flat",
+   "overhang": 0,
+   "outline": [
+    [
+     0.0,
+     -1.09
+    ],
+    [
+     10.48,
+     -1.09
+    ],
+    [
+     10.48,
+     3.84
+    ],
+    [
+     6.93,
+     3.84
+    ],
+    [
+     6.93,
+     15.8
+    ],
+    [
+     0.0,
+     15.8
+    ]
+   ]
+  }
+ ],
+ "display": {
+  "walls": "half",
+  "wall_cut": 1.2
+ },
+ "modules": {
+  "plants": {
+   "enabled": true,
+   "items": [
+    {
+     "id": "pl1",
+     "name": "Monstera",
+     "species": "Monstera deliciosa",
+     "floor": "f4",
+     "pos": [
+      1.2,
+      11.0
+     ],
+     "light": "medium",
+     "water_every_days": 7,
+     "last_watered": -3
+    },
+    {
+     "id": "pl2",
+     "name": "Figueira-lira",
+     "species": "Ficus lyrata",
+     "floor": "f4",
+     "pos": [
+      1.0,
+      14.2
+     ],
+     "light": "high",
+     "water_every_days": 7,
+     "last_watered": -8
+    },
+    {
+     "id": "pl3",
+     "name": "Jiboia",
+     "species": "Epipremnum aureum",
+     "floor": "f4",
+     "pos": [
+      6.8,
+      0.7
+     ],
+     "light": "low",
+     "water_every_days": 10,
+     "last_watered": -2
+    },
+    {
+     "id": "pl4",
+     "name": "Manjericão",
+     "species": "Ocimum basilicum",
+     "floor": "f4",
+     "pos": [
+      5.9,
+      14.3
+     ],
+     "light": "high",
+     "water_every_days": 2,
+     "last_watered": -2
+    },
+    {
+     "id": "pl5",
+     "name": "Espada-de-são-jorge",
+     "species": "Dracaena trifasciata",
+     "floor": "f4",
+     "pos": [
+      0.9,
+      0.8
+     ],
+     "light": "low",
+     "water_every_days": 21,
+     "last_watered": -5
+    },
+    {
+     "id": "pl6",
+     "name": "Lírio-da-paz",
+     "species": "Spathiphyllum wallisii",
+     "floor": "f4",
+     "pos": [
+      9.7,
+      3.0
+     ],
+     "light": "medium",
+     "water_every_days": 6,
+     "last_watered": -6
+    },
+    {
+     "id": "pl7",
+     "name": "Oliveira",
+     "species": "Olea europaea",
+     "floor": "f4",
+     "pos": [
+      0.6,
+      15.4
+     ],
+     "outdoor": true,
+     "light": "high",
+     "water_every_days": 14,
+     "last_watered": -4
+    },
+    {
+     "id": "pl8",
+     "name": "Alfazema",
+     "species": "Lavandula angustifolia",
+     "floor": "f4",
+     "pos": [
+      5.0,
+      -0.6
+     ],
+     "outdoor": true,
+     "light": "high",
+     "water_every_days": 10,
+     "last_watered": -12
+    }
+   ]
+  },
+  "wifi": {
+   "enabled": true,
+   "ssid": "DemoNet",
+   "model": {
+    "pl0_db": 40,
+    "n": 2.8,
+    "wall_db": 4,
+    "ext_wall_db": 9,
+    "floor_db": 15
+   },
+   "aps": [
+    {
+     "id": "ap1",
+     "label": "Router (entrada)",
+     "floor": "f4",
+     "pos": [
+      6.3,
+      7.2
+     ],
+     "band": "5",
+     "tx_dbm": 20
+    }
+   ],
+   "survey": [
+    {
+     "floor": "f4",
+     "pos": [
+      2.0,
+      12.0
+     ],
+     "rssi": -55
+    },
+    {
+     "floor": "f4",
+     "pos": [
+      9.0,
+      2.0
+     ],
+     "rssi": -68
+    },
+    {
+     "floor": "f4",
+     "pos": [
+      1.5,
+      2.0
+     ],
+     "rssi": -66
+    },
+    {
+     "floor": "f4",
+     "pos": [
+      5.6,
+      11.5
+     ],
+     "rssi": -50
+    }
+   ]
+  },
+  "homeassistant": {
+   "enabled": true,
+   "entities": [
+    {
+     "id": "e1",
+     "entity_id": "sensor.demo_living_temperature",
+     "label": "Temperatura da sala",
+     "kind": "sensor",
+     "floor": "f4",
+     "pos": [
+      2.6,
+      10.5
+     ]
+    },
+    {
+     "id": "e2",
+     "entity_id": "light.demo_kitchen",
+     "label": "Luz da cozinha",
+     "kind": "light",
+     "floor": "f4",
+     "pos": [
+      5.7,
+      12.0
+     ]
+    },
+    {
+     "id": "e3",
+     "entity_id": "binary_sensor.demo_front_door",
+     "label": "Porta de entrada",
+     "kind": "binary_sensor",
+     "floor": "f4",
+     "pos": [
+      6.4,
+      7.2
+     ]
+    },
+    {
+     "id": "e4",
+     "entity_id": "sensor.demo_bedroom_humidity",
+     "label": "Humidade da suite",
+     "kind": "sensor",
+     "floor": "f4",
+     "pos": [
+      2.0,
+      3.0
+     ]
+    },
+    {
+     "id": "e5",
+     "entity_id": "cover.demo_living_blind",
+     "label": "Estore da sala",
+     "kind": "cover",
+     "floor": "f4",
+     "pos": [
+      2.4,
+      14.4
+     ]
+    }
+   ],
+   "mock_states": {
+    "sensor.demo_living_temperature": {
+     "state": "21.4",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     }
+    },
+    "light.demo_kitchen": {
+     "state": "on",
+     "attributes": {}
+    },
+    "binary_sensor.demo_front_door": {
+     "state": "off",
+     "attributes": {
+      "device_class": "door"
+     }
+    },
+    "sensor.demo_bedroom_humidity": {
+     "state": "54",
+     "attributes": {
+      "unit_of_measurement": "%"
+     }
+    },
+    "cover.demo_living_blind": {
+     "state": "open",
+     "attributes": {}
+    }
+   },
+   "mock_automations": [
+    {
+     "entity_id": "automation.ht_kitchen_dusk",
+     "id": "ht_kitchen_dusk",
+     "name": "Luz da cozinha ao anoitecer",
+     "state": "on",
+     "last_triggered": null,
+     "spec": {
+      "id": "ht_kitchen_dusk",
+      "alias": "Luz da cozinha ao anoitecer",
+      "trigger": {
+       "type": "sun",
+       "event": "sunset",
+       "offset_min": -15
+      },
+      "actions": [
+       {
+        "entity_id": "light.demo_kitchen",
+        "service": "turn_on"
+       }
+      ]
+     }
+    },
+    {
+     "entity_id": "automation.ht_blind_morning",
+     "id": "ht_blind_morning",
+     "name": "Abrir estore às 8h",
+     "state": "off",
+     "last_triggered": null,
+     "spec": {
+      "id": "ht_blind_morning",
+      "alias": "Abrir estore às 8h",
+      "trigger": {
+       "type": "time",
+       "at": "08:00"
+      },
+      "actions": [
+       {
+        "entity_id": "cover.demo_living_blind",
+        "service": "open_cover"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "furniture": {
+   "enabled": true,
+   "items": [
+    {
+     "id": "fu1",
+     "type": "sofa",
+     "floor": "f4",
+     "pos": [
+      3.0,
+      12.6
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu2",
+     "type": "table",
+     "floor": "f4",
+     "pos": [
+      2.0,
+      10.4
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu3",
+     "type": "bed_double",
+     "floor": "f4",
+     "pos": [
+      1.9,
+      2.4
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu4",
+     "type": "bed_double",
+     "floor": "f4",
+     "pos": [
+      9.0,
+      1.4
+     ],
+     "rot_deg": 90
+    },
+    {
+     "id": "fu5",
+     "type": "desk",
+     "floor": "f4",
+     "pos": [
+      5.3,
+      1.6
+     ],
+     "rot_deg": 0
+    }
+   ],
+   "overrides": {}
+  },
+  "cameras": {
+   "enabled": true,
+   "items": [
+    {
+     "id": "cam1",
+     "label": "Entrada",
+     "floor": "f4",
+     "pos": [
+      3.75,
+      8.7
+     ],
+     "height": 2.4,
+     "yaw_deg": -15,
+     "fov_deg": 90
+    }
+   ]
+  }
+ },
+ "notes": "Traced from the flat's sales floor plan (scale bar 34.02 pt/m). Plan +x bearing 181 deg: the top wall of the plan (bedroom facade) faces 91 deg E. Location rounded to about 1 km. 'slab_above' stands in for the floor above and its balconies, so they shade the windows like the real building.",
+ "demo": true
 }

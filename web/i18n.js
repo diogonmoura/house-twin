@@ -1,7 +1,7 @@
 // UI strings. English and European Portuguese (pt-PT).
 const S = {
   en: {
-    app: "House twin", demo: "Demo house", demo_note: "Fictional demo house. Nothing here is a real place.",
+    app: "House twin", demo: "Demo house", demo_note: "Read-only preview.",
     sun: "Sun", plants: "Plants", wifi: "Wi-Fi", homeassistant: "Devices", solar: "Solar", cameras: "Cameras", furniture: "Furniture",
     all_floors: "All", roof: "Roof", edit: "Edit", setup: "Set up my house", export: "Export", login: "Sign in", logout: "Sign out",
     password: "Password", loading: "Loading the house…", today: "Today", now: "Now",
@@ -29,7 +29,7 @@ const S = {
     walls_half: "Half-height walls", walls_full: "Full-height walls", layer_off: "Hidden", furniture_tool: "Arrange furniture",
   },
   "pt-PT": {
-    app: "Gémeo da casa", demo: "Casa de demonstração", demo_note: "Casa fictícia de demonstração. Nada aqui é um sítio real.",
+    app: "Gémeo da casa", demo: "Casa de demonstração", demo_note: "Pré-visualização só de leitura.",
     sun: "Sol", plants: "Plantas", wifi: "Wi-Fi", homeassistant: "Dispositivos", solar: "Solar", cameras: "Câmaras", furniture: "Mobília",
     all_floors: "Todos", roof: "Telhado", edit: "Editar", setup: "Configurar a minha casa", export: "Exportar", login: "Entrar", logout: "Sair",
     password: "Palavra-passe", loading: "A carregar a casa…", today: "Hoje", now: "Agora",
