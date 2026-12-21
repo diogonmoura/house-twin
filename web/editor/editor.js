@@ -70,6 +70,7 @@ export function openEditor(ctx, opts = {}) {
     ["door", "🚪", L("Porta", "Door")],
     ["window", "🪟", L("Janela", "Window")],
     ["garage", "⛩", L("Portão", "Garage door")],
+    ["camera", "📷", L("Câmara", "Camera")],
     ["delete", "🗑", L("Apagar", "Delete")],
     ["calibrate", "📏", L("Escala da planta do piso", "Floor plan scale")],
   ];
@@ -106,6 +107,7 @@ export function openEditor(ctx, opts = {}) {
       door: L("Clique numa parede para pôr uma porta.", "Click a wall to add a door."),
       window: L("Clique numa parede para pôr uma janela.", "Click a wall to add a window."),
       garage: L("Clique numa parede para pôr um portão.", "Click a wall to add a garage door."),
+      camera: L("Clique onde está a câmara. Depois escolha para onde aponta.", "Click where the camera is. Then set which way it points."),
       delete: L("Clique num elemento para o apagar.", "Click an element to delete it."),
       calibrate: L("Clique em dois pontos da planta do piso e indique a distância real entre eles.", "Click two points on the floor plan and enter the real distance between them."),
     }[t];
@@ -316,7 +318,10 @@ export function openEditor(ctx, opts = {}) {
       const it = items().find((x) => x.id === sel.id);
       h = `<div class="kicker">${it.icon} ${esc(it.label || "")}</div><div class="note">${L("Arraste para mudar de sítio.", "Drag to move it.")} (${r2(it.pos[0])}, ${r2(it.pos[1])})</div>
         <label class="f">${L("Piso", "Floor")}</label><select id="pF">${draft.floors.map((x) => `<option value="${esc(x.id)}" ${x.id === it.floor ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
-        ${it.mod === "cameras" ? `${num("pYaw", L("Direção no desenho (°, 0 = para a direita, 90 = para baixo)", "Direction on the plan (°, 0 = right, 90 = down)"), it.ref.yaw_deg ?? 0, 5, -360, 360)}${num("pFov", L("Ângulo de visão (°)", "Field of view (°)"), it.ref.fov_deg ?? 90, 5, 20, 180)}${num("pRng", L("Alcance (m)", "Range (m)"), it.ref.range_m ?? 9, 0.5, 1, 40)}` : ""}
+        ${it.mod === "cameras" ? `${num("pYaw", L("Direção no desenho (°, 0 = para a direita, 90 = para baixo)", "Direction on the plan (°, 0 = right, 90 = down)"), it.ref.yaw_deg ?? 0, 5, -360, 360)}${num("pFov", L("Ângulo de visão (°)", "Field of view (°)"), it.ref.fov_deg ?? 90, 5, 20, 180)}${num("pRng", L("Alcance (m)", "Range (m)"), it.ref.range_m ?? 9, 0.5, 1, 40)}${num("pHt", L("Altura (m)", "Height (m)"), it.ref.height ?? 2.5, 0.1, 0, 10)}
+          <label class="f">${L("Nome", "Name")}</label><input id="pLbl" value="${esc(it.ref.label || "")}" maxlength="40">
+          <label class="f">${L("Entidade no Home Assistant (opcional)", "Home Assistant entity (optional)")}</label><input id="pEnt" value="${esc(it.ref.entity_id || "")}" placeholder="camera.entrada" maxlength="80">
+          <div class="row"><button class="btn small" id="pDel">${L("Apagar", "Delete")}</button></div>` : ""}
         ${it.furn ? `${num("pYaw", L("Rotação (°)", "Rotation (°)"), it.ref.rot_deg ?? 0, 15, -360, 360)}<div class="row"><button class="btn small" id="pDel">${L("Apagar", "Delete")}</button></div>` : ""}`;
     } else {
       const roofs = (draft.roofs || []).filter((r) => r.floor === floorId);
@@ -359,6 +364,9 @@ export function openEditor(ctx, opts = {}) {
       on("#pYaw", "change", () => { it.ref[it.furn ? "rot_deg" : "yaw_deg"] = ((numv("#pYaw") % 360) + 360) % 360; commit(); draw(); });
       on("#pFov", "change", () => { it.ref.fov_deg = Math.max(20, Math.min(180, numv("#pFov"))); commit(); draw(); });
       on("#pRng", "change", () => { it.ref.range_m = Math.max(1, Math.min(40, numv("#pRng"))); commit(); draw(); });
+      on("#pHt", "change", () => { it.ref.height = Math.max(0, Math.min(10, numv("#pHt"))); commit(); });
+      on("#pLbl", "change", () => { it.ref.label = el2.querySelector("#pLbl").value.trim() || it.ref.label; commit(); draw(); renderProps(); });
+      on("#pEnt", "change", () => { const v = el2.querySelector("#pEnt").value.trim(); if (v) it.ref.entity_id = v; else delete it.ref.entity_id; commit(); });
     }
     if (!sel) {
       on("#fN", "change", () => { f.name = el2.querySelector("#fN").value.trim() || f.name; commit(); renderFloors(); });
@@ -448,6 +456,11 @@ export function openEditor(ctx, opts = {}) {
       if (Lw < width + 0.1) return ctx.toast(L("Parede demasiado curta", "Wall too short"));
       const o = { id: uid("o"), wall: nw.w.id, type: tool, width, height: tool === "window" ? 1.2 : tool === "garage" ? 2.3 : 2.1, sill: tool === "window" ? 0.9 : 0, offset: r2(Math.max(0, Math.min(Lw - width, nw.s - width / 2))) };
       f.openings.push(o); sel = { type: "opening", id: o.id }; commit(); draw(); renderProps(); return;
+    }
+    if (tool === "camera") {
+      const m = (draft.modules.cameras ||= { enabled: true, items: [] }); m.enabled = true; m.items ||= [];
+      const c = { id: uid("cam"), label: `${L("Câmara", "Camera")} ${m.items.length + 1}`, floor: floorId, pos: [r2(p[0]), r2(p[1])], yaw_deg: 0, fov_deg: 90, range_m: 9, height: 2.5 };
+      m.items.push(c); sel = { type: "item", id: c.id }; tool = "select"; commit(); renderTools(); draw(); renderProps(); return;
     }
     if (tool === "calibrate") {
       if (!f.plan) return ctx.toast(L("Carregue primeiro a planta do piso", "Upload the floor plan first"));
