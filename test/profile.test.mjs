@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validate, migrate, scrub, emptyProfile, roundedLocation, bearingFromNorthArrow, northArrowFromBearing } from "../web/profile/profile.js";
 
-const demo = JSON.parse(readFileSync(new URL("../web/demo/profile.json", import.meta.url)));
+const demo = JSON.parse(readFileSync(new URL("./fixtures/sample-house.json", import.meta.url)));
 
 test("demo profile is valid", () => assert.deepEqual(validate(demo).errors, []));
 test("empty profile is valid", () => assert.ok(validate(emptyProfile()).ok));

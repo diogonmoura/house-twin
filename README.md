@@ -6,7 +6,7 @@ It runs on **your** infrastructure: free on Cloudflare Workers, or in Docker on 
 
 ![Sun exposure on the demo house](docs/screenshot-sun.jpg)
 
-**Try the demo:** a fictional house ("Casa Exemplo"). You can run the whole setup guide and the editor; anything you save stays in your browser.
+**Try the demo:** a read-only preview of a real flat (a T2+1 on the 4th floor in Porto, location rounded to about 1 km). You can run the whole setup guide and the editor; anything you save stays in your browser.
 
 ## What it does
 
@@ -139,7 +139,7 @@ Sloped ground: `paving` and `sunken` take `vertex_y` (one height per polygon poi
 
 Floors built from a 3D model (`floors[].model`) can drop CAD extras such as a garden slab or a pool with `"crop": { "x0": -14, "y0": -8, "x1": 14, "y1": 3.4, "min_h": -0.5 }` (plan metres; meshes reaching outside are hidden). Their walls are not drawn, but they still feed the Wi-Fi prediction: in the editor, "Detect walls from the model" slices the model at 1.2 m and marks walls with an outdoor side as exterior (`"exterior": true`).
 
-See `web/demo/profile.json` for a complete example and `web/profile/profile.js` for validation. A sample plan image to try the wizard with is in `examples/`.
+See `web/demo/profile.json` for a complete example (an apartment) and `test/fixtures/sample-house.json` for a two-storey house that uses every module and `web/profile/profile.js` for validation. A sample plan image to try the wizard with is in `examples/`.
 
 ## Architecture
 
@@ -155,10 +155,9 @@ See `web/demo/profile.json` for a complete example and `web/profile/profile.js` 
 ## Development
 
 ```sh
-npm run demo            # http://localhost:8787 with the demo house
+npm run demo            # http://localhost:8787 with the demo flat
 npm test                # unit tests
 npm run headers         # regenerate CSP hashes after editing web/index.html
-npm run demo:profile    # regenerate the demo house
 npm run cf:dev          # local Cloudflare runtime
 ```
 

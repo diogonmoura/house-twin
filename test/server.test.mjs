@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { handleApi } from "../server/core.js";
 import { sanitizeDraft, extractJson, draftPlan } from "../server/ai.js";
 
-const demo = JSON.parse(readFileSync(new URL("../web/demo/profile.json", import.meta.url)));
+const demo = JSON.parse(readFileSync(new URL("./fixtures/sample-house.json", import.meta.url)));
 function mem() { const m = new Map(); return { m, get: async (k, t) => { const v = m.get(k); if (v == null) return null; return t === "json" ? JSON.parse(v) : v; }, put: async (k, v) => void m.set(k, v), delete: async (k) => void m.delete(k) }; }
 const deps = (storage, code = "open-sesame-123") => ({ storage, target: "node", demoProfile: async () => demo, setupCode: async () => code });
 const req = (path, init = {}) => new Request(`https://house.test${path}`, init);

@@ -56,7 +56,7 @@ test("site: sloped paving follows vertex_y; cut:false keeps the lawn whole", asy
 test("half-height walls: solid below the cut, glass above, and the sun still sees full walls", async () => {
   const { readFileSync } = await import("node:fs");
   const { buildHouse, wallDisplay } = await import("../web/engine/build3d.js");
-  const demo = JSON.parse(readFileSync(new URL("../web/demo/profile.json", import.meta.url)));
+  const demo = JSON.parse(readFileSync(new URL("./fixtures/sample-house.json", import.meta.url)));
   assert.deepEqual(wallDisplay(demo), { mode: "half", cut: 1.2 });
   assert.deepEqual(wallDisplay({}), { mode: "half", cut: 1.2 }, "half is the default");
   const half = buildHouse(demo);

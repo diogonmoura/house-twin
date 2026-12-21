@@ -12,7 +12,6 @@
     "test": "node --test test/*.test.mjs",
     "guard": "node scripts/privacy-guard.mjs",
     "headers": "node scripts/gen-headers.mjs",
-    "demo:profile": "node scripts/make-demo.mjs",
     "cf:dev": "npx wrangler@4 dev",
     "cf:deploy": "npx wrangler@4 deploy",
     "cf:deploy:demo": "npx wrangler@4 deploy -c wrangler.demo.jsonc"
