@@ -752,7 +752,8 @@
      "offset": 0.18,
      "width": 0.9,
      "sill": 0,
-     "height": 2.1
+     "height": 2.1,
+     "style": "pocket"
     },
     {
      "id": "o_bed2_door",
@@ -788,7 +789,8 @@
      "offset": 0.18,
      "width": 0.9,
      "sill": 0,
-     "height": 2.1
+     "height": 2.1,
+     "style": "sliding"
     },
     {
      "id": "o_bath1_door",
@@ -797,7 +799,8 @@
      "offset": 0.98,
      "width": 0.84,
      "sill": 0,
-     "height": 2.1
+     "height": 2.1,
+     "style": "sliding"
     }
    ],
    "plan": null,
