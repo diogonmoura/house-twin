@@ -407,6 +407,18 @@
       9.61
      ],
      "thickness": 0.1
+    },
+    {
+     "id": "w_3gvvo9",
+     "a": [
+      3.5,
+      8.46
+     ],
+     "b": [
+      4.7,
+      8.46
+     ],
+     "thickness": 0.1
     }
    ],
    "rooms": [
@@ -672,7 +684,7 @@
        14.59
       ]
      ],
-     "finish": "tile_dark"
+     "finish": "tile_light"
     }
    ],
    "openings": [
@@ -785,6 +797,17 @@
      "width": 0.84,
      "sill": 0,
      "height": 2.1,
+     "style": "pocket"
+    },
+    {
+     "id": "o_5202zb",
+     "wall": "w_3gvvo9",
+     "type": "door",
+     "width": 0.9,
+     "height": 2.1,
+     "sill": 0,
+     "offset": 0.04,
+     "hinge": "end",
      "style": "pocket"
     }
    ],
@@ -1149,26 +1172,6 @@
    "enabled": true,
    "items": [
     {
-     "id": "fu1",
-     "type": "sofa",
-     "floor": "f4",
-     "pos": [
-      3.0,
-      12.6
-     ],
-     "rot_deg": 90
-    },
-    {
-     "id": "fu2",
-     "type": "table",
-     "floor": "f4",
-     "pos": [
-      2.0,
-      10.4
-     ],
-     "rot_deg": 90
-    },
-    {
      "id": "b1_bed",
      "type": "bed_double",
      "floor": "f4",
@@ -1339,6 +1342,192 @@
      "d": 0.35,
      "h": 2.4,
      "label": "Estante"
+    },
+    {
+     "id": "k_counter",
+     "type": "workbench",
+     "pos": [
+      6.28,
+      12.15
+     ],
+     "rot_deg": 90,
+     "w": 4.8,
+     "d": 0.6,
+     "h": 0.9,
+     "label": "Bancada (placa e lava-loiça)",
+     "floor": "f4"
+    },
+    {
+     "id": "k_island",
+     "type": "workbench",
+     "pos": [
+      5.1,
+      12.1
+     ],
+     "rot_deg": 90,
+     "w": 3.0,
+     "d": 0.9,
+     "h": 0.9,
+     "label": "Ilha",
+     "floor": "f4"
+    },
+    {
+     "id": "k_tall",
+     "type": "wardrobe",
+     "pos": [
+      5.94,
+      9.33
+     ],
+     "rot_deg": 0,
+     "w": 1.28,
+     "d": 0.6,
+     "h": 2.4,
+     "label": "Colunas (frigorífico, forno)",
+     "floor": "f4"
+    },
+    {
+     "id": "l_table",
+     "type": "table",
+     "pos": [
+      2.6,
+      12.6
+     ],
+     "rot_deg": 0,
+     "w": 1.9,
+     "d": 1.0,
+     "label": "Mesa de jantar (oval)",
+     "floor": "f4"
+    },
+    {
+     "id": "l_chair1",
+     "type": "chair",
+     "pos": [
+      2.1,
+      11.9
+     ],
+     "rot_deg": 180,
+     "floor": "f4"
+    },
+    {
+     "id": "l_chair2",
+     "type": "chair",
+     "pos": [
+      3.1,
+      11.9
+     ],
+     "rot_deg": 180,
+     "floor": "f4"
+    },
+    {
+     "id": "l_chair3",
+     "type": "chair",
+     "pos": [
+      2.1,
+      13.3
+     ],
+     "rot_deg": 0,
+     "floor": "f4"
+    },
+    {
+     "id": "l_chair4",
+     "type": "chair",
+     "pos": [
+      3.1,
+      13.3
+     ],
+     "rot_deg": 0,
+     "floor": "f4"
+    },
+    {
+     "id": "l_desk",
+     "type": "desk",
+     "pos": [
+      0.92,
+      13.4
+     ],
+     "rot_deg": 90,
+     "w": 1.0,
+     "d": 0.6,
+     "label": "Secretária",
+     "floor": "f4"
+    },
+    {
+     "id": "l_books1",
+     "type": "shelf",
+     "pos": [
+      0.76,
+      10.9
+     ],
+     "rot_deg": 90,
+     "w": 1.1,
+     "d": 0.4,
+     "h": 2.0,
+     "label": "Estante",
+     "floor": "f4"
+    },
+    {
+     "id": "l_books2",
+     "type": "shelf",
+     "pos": [
+      0.76,
+      12.05
+     ],
+     "rot_deg": 90,
+     "w": 1.0,
+     "d": 0.4,
+     "h": 2.0,
+     "label": "Estante (bar)",
+     "floor": "f4"
+    },
+    {
+     "id": "l_tv",
+     "type": "tv",
+     "pos": [
+      0.8,
+      9.5
+     ],
+     "rot_deg": 90,
+     "w": 1.6,
+     "d": 0.45,
+     "floor": "f4"
+    },
+    {
+     "id": "l_sofa",
+     "type": "sofa",
+     "pos": [
+      3.0,
+      9.5
+     ],
+     "rot_deg": 270,
+     "w": 2.2,
+     "d": 0.9,
+     "floor": "f4"
+    },
+    {
+     "id": "l_rug",
+     "type": "rug",
+     "pos": [
+      1.9,
+      9.5
+     ],
+     "rot_deg": 90,
+     "w": 2.0,
+     "d": 1.6,
+     "floor": "f4"
+    },
+    {
+     "id": "e_bench",
+     "type": "side",
+     "pos": [
+      5.75,
+      6.83
+     ],
+     "rot_deg": 0,
+     "w": 1.0,
+     "d": 0.4,
+     "h": 0.5,
+     "label": "Banco sapateiro",
+     "floor": "f4"
     }
    ],
    "overrides": {}
@@ -1369,6 +1558,12 @@
    "WC off the hall: single vanity, square shower, wall-hung WC (as on the plan).",
    "Air conditioners: suite (wall near the window), office (wall by the door), bedroom 2 (south wall).",
    "Floors: oak; walls: light grey-green paint; doors and wardrobes: oak veneer, floor to ceiling."
+  ],
+  "batch2": [
+   "Kitchen: galley with the counter (hob, sink) along the common wall, an island facing the living room, tall oak columns with the fridge at the entrance end; light grey large-format tiles only in the galley.",
+   "Living: oval dining table by the big sliding window, bookcases and a desk on the party wall, TV on the party wall facing the sofa.",
+   "Entrance: pocket doors to the corridor and the living room, floor-to-ceiling wardrobe, shoe bench and mirror by the front door.",
+   "Balconies: light grey large tiles; the west one has a solid dark parapet, the east one a bar railing."
   ]
  }
 }
