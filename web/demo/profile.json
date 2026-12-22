@@ -572,7 +572,7 @@
        6.47
       ]
      ],
-     "finish": "tile_dark"
+     "finish": "tile_light"
     },
     {
      "id": "bath1",
@@ -596,7 +596,7 @@
        7.66
       ]
      ],
-     "finish": "tile_dark"
+     "finish": "tile_light"
     },
     {
      "id": "entry",
